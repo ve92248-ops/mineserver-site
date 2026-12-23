@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#070a15">
+<title>Как начать играть — MineServer</title>
+<meta name="description" content="Как начать играть на MineServer — гайд скоро вернётся.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<style>
+  :root{
+    --bg:#070a15;
+    --bg-2:#0c1124;
+    --panel:#0d1327;
+    --panel-2:#111830;
+    --line:rgba(255,255,255,.10);
+    --line-2:rgba(255,255,255,.06);
+    --text:#f2f4fb;
+    --muted:#a4adc8;
+    --red:#e22b2b;
+    --red-2:#ff3d3d;
+    --gold:#f4c14f;
+    --radius:18px;
+    --shadow:0 24px 60px rgba(0,0,0,.45);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;min-height:100vh;display:flex;flex-direction:column;overflow-x:hidden;
+    font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+    background:var(--bg);color:var(--text);line-height:1.5;-webkit-font-smoothing:antialiased;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:radial-gradient(58% 48% at 50% 40%,rgba(112,60,220,.16),transparent 70%);
+  }
+  a{color:inherit}
+  img{max-width:100%}
+  .container{width:100%;max-width:1360px;margin:0 auto;padding:0 28px}
+
+  /* ---------- header ---------- */
+  .site-header{
+    position:fixed;top:0;left:0;right:0;z-index:60;padding:16px 0;
+    background:linear-gradient(180deg,rgba(4,6,14,.82),rgba(4,6,14,0));
+    transition:background .25s ease,box-shadow .25s ease,backdrop-filter .25s ease;
+  }
+  .site-header.scrolled{
+    background:rgba(6,9,18,.92);backdrop-filter:blur(10px);
+    box-shadow:0 1px 0 var(--line-2),0 10px 30px rgba(0,0,0,.35);
+  }
+  .header-inner{display:flex;align-items:center;justify-content:space-between;gap:20px}
+  .logo{
+    font-size:22px;font-weight:900;letter-spacing:.03em;text-decoration:none;
+    white-space:nowrap;text-transform:uppercase;color:#fff;
+  }
+  .logo span{color:var(--red-2)}
+  .nav{display:flex;align-items:center;gap:30px}
+  .nav-link{
+    font:inherit;font-size:14.5px;font-weight:600;color:#e3e7f4;text-decoration:none;
+    background:none;border:0;cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:6px 0;
+  }
+  .nav-link:hover,.nav-link:focus-visible{color:#fff}
+  .nav-drop{position:relative}
+  .nav-drop-btn svg{transition:transform .2s ease;opacity:.8}
+  .nav-drop.open .nav-drop-btn svg{transform:rotate(180deg)}
+  .nav-drop-menu{
+    display:none;position:absolute;top:calc(100% + 12px);left:-8px;min-width:220px;
+    background:#0c1225;border:1px solid var(--line);border-radius:14px;padding:8px;
+    box-shadow:0 20px 46px rgba(0,0,0,.55);z-index:70;
+  }
+  .nav-drop.open .nav-drop-menu{display:block}
+  .nav-drop-menu a{display:block;padding:10px 12px;border-radius:9px;font-size:14px;color:#dfe3f2;text-decoration:none}
+  .nav-drop-menu a:hover,.nav-drop-menu a:focus-visible{background:rgba(255,255,255,.07);color:#fff}
+  .nav-drop-menu a[aria-current="page"]{color:#fff;background:rgba(255,255,255,.06)}
+  .header-actions{display:flex;align-items:center;gap:10px}
+
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    font:inherit;font-weight:800;letter-spacing:.05em;text-transform:uppercase;
+    border-radius:12px;padding:12px 22px;text-decoration:none;border:0;cursor:pointer;
+    transition:transform .15s ease,background .15s ease,box-shadow .15s ease;white-space:nowrap;
+  }
+  .btn:hover{transform:translateY(-1px)}
+  .btn:active{transform:translateY(0)}
+  .btn-red{
+    background:linear-gradient(180deg,#f23b3b,#d62828);color:#fff;
+    box-shadow:0 8px 22px rgba(226,43,43,.35),inset 0 1px 0 rgba(255,255,255,.25);
+  }
+  .btn-red:hover{background:#e23030}
+  .btn-login{padding:10px 22px}
+  .burger{
+    display:none;width:42px;height:42px;border-radius:11px;border:1px solid var(--line);
+    background:rgba(12,16,32,.7);cursor:pointer;padding:0;
+    align-items:center;justify-content:center;flex-direction:column;gap:4px;
+  }
+  .burger span{display:block;width:18px;height:2px;border-radius:2px;background:#fff;transition:transform .2s ease,opacity .2s ease}
+  .burger.open span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+  .burger.open span:nth-child(2){opacity:0}
+  .burger.open span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+
+  /* ---------- play page ---------- */
+  .play-main{
+    position:relative;z-index:1;flex:1;display:flex;align-items:center;justify-content:center;
+    padding:112px 0 56px;
+  }
+  .play-inner{display:flex;flex-direction:column;align-items:center;text-align:center;max-width:660px}
+  .play-art{width:min(290px,64vw);margin:0 auto}
+  .play-art img{display:block;width:100%;height:auto;filter:drop-shadow(0 0 46px rgba(140,70,255,.32))}
+  .play-title{
+    margin:30px 0 0;font-weight:900;text-transform:uppercase;line-height:1.0;
+    letter-spacing:.015em;font-size:clamp(30px,4.4vw,50px);
+    text-shadow:0 10px 34px rgba(0,0,0,.55);
+  }
+  .play-title span{display:block}
+  .play-sub{margin:16px 0 0;color:var(--muted);font-size:clamp(14px,1.4vw,16px)}
+  .play-actions{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:28px}
+  .play-actions .btn{text-transform:none;letter-spacing:0;font-size:15px;border-radius:12px;padding:13px 24px}
+  .ip-chip{
+    display:inline-flex;align-items:center;gap:10px;font:inherit;color:#fff;cursor:pointer;
+    background:rgba(8,12,26,.74);border:1px solid rgba(255,255,255,.18);border-radius:12px;
+    padding:12px 14px;backdrop-filter:blur(8px);transition:border-color .15s ease,background .15s ease;
+  }
+  .ip-chip:hover,.ip-chip:focus-visible{border-color:rgba(255,255,255,.4);background:rgba(16,22,44,.85)}
+  .ip-label{font-size:10.5px;font-weight:800;letter-spacing:.14em;color:var(--muted)}
+  .ip-value{font-size:15px;font-weight:800;letter-spacing:.02em}
+  .copy-ico{width:16px;height:16px;opacity:.85;flex:0 0 auto}
+
+  .toast{
+    position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);z-index:100;
+    background:#101a33;color:#fff;border:1px solid rgba(255,255,255,.2);
+    padding:12px 18px;border-radius:12px;font-weight:600;font-size:14px;
+    opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;
+    box-shadow:0 18px 40px rgba(0,0,0,.5);max-width:calc(100vw - 32px);
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  @media (max-width:880px){
+    .nav{
+      display:none;position:fixed;top:74px;left:16px;right:16px;z-index:65;
+      flex-direction:column;align-items:flex-start;gap:4px;padding:12px;
+      background:#0c1225;border:1px solid var(--line);border-radius:16px;
+      box-shadow:0 24px 50px rgba(0,0,0,.55);
+    }
+    .nav.open{display:flex}
+    .nav-link{width:100%;padding:11px 12px;border-radius:10px;justify-content:space-between}
+    .nav-link:hover{background:rgba(255,255,255,.07)}
+    .nav-drop{width:100%}
+    .nav-drop-menu{position:static;display:none;box-shadow:none;background:rgba(255,255,255,.04);margin-top:4px;min-width:0}
+    .nav-drop.open .nav-drop-menu{display:block}
+    .burger{display:inline-flex}
+  }
+  @media (max-width:640px){
+    .container{padding:0 18px}
+    .site-header{padding:12px 0}
+    .btn-login{padding:9px 16px;font-size:12px}
+    .play-main{padding:96px 0 40px}
+    .play-art{width:min(230px,62vw)}
+    .play-title{margin-top:22px}
+    .play-actions{margin-top:22px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{transition:none!important;animation:none!important}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header" id="siteHeader">
+  <div class="container header-inner">
+    <a class="logo" href="index.html" aria-label="MineServer — на главную">MINE<span>SERVER</span></a>
+
+    <nav class="nav" id="mainNav" aria-label="Основная навигация">
+      <a class="nav-link" href="index.html">Главная</a>
+      <a class="nav-link" href="index.html#shop">Магазин</a>
+      <div class="nav-drop" id="navDrop">
+        <button class="nav-link nav-drop-btn" id="navDropBtn" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="navDropMenu">
+          Сервер
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="nav-drop-menu" id="navDropMenu" role="menu">
+          <a href="index.html#about" role="menuitem">О сервере</a>
+          <a href="play.html" role="menuitem" aria-current="page">Как начать играть</a>
+          <a href="index.html#contacts" role="menuitem">Контакты</a>
+        </div>
+      </div>
+      <a class="nav-link" href="index.html#contacts">Контакты</a>
+    </nav>
+
+    <div class="header-actions">
+      <a class="btn btn-red btn-login" href="https://t.me/zakaznikDematrixShopbot" target="_blank" rel="noopener">Войти</a>
+      <button class="burger" id="burgerBtn" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mainNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="play-main">
+  <div class="container play-inner">
+    <div class="play-art">
+      <img src="assets/play-portal.png" alt="Блочный персонаж выходит из фиолетового портала и машет рукой" width="900" height="1385">
+    </div>
+    <h1 class="play-title" id="playTitle"><span>Страница</span><span>дорабатывается</span></h1>
+    <p class="play-sub" id="playSub">Обновляем гайд по началу игры — скоро вернётся.</p>
+    <div class="play-actions">
+      <a class="btn btn-red" href="index.html">На главную</a>
+      <button class="ip-chip" id="ipCopyPlay" type="button" data-copy="178.44.181.52" title="Скопировать IP сервера" aria-label="Скопировать IP сервера 178.44.181.52">
+        <span class="ip-label">IP</span>
+        <span class="ip-value">178.44.181.52</span>
+        <svg class="copy-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+      </button>
+    </div>
+  </div>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* toast */
+  var toast = document.getElementById("toast");
+  var toastTimer = null;
+  function showToast(text){
+    if(!toast) return;
+    toast.textContent = text;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove("show"); }, 2400);
+  }
+
+  /* copy */
+  function fallbackCopy(text){
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "-1000px";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch(e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function copyText(text, okMsg){
+    function done(ok){
+      if (ok) showToast(okMsg || ("Скопировано: " + text));
+      else showToast("Не удалось скопировать автоматически. Скопируйте вручную: " + text);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function(){ done(true); }, function(){ done(fallbackCopy(text)); });
+    } else {
+      done(fallbackCopy(text));
+    }
+  }
+  var copyButtons = document.querySelectorAll("[data-copy]");
+  Array.prototype.forEach.call(copyButtons, function(btn){
+    btn.addEventListener("click", function(){
+      var val = btn.getAttribute("data-copy");
+      copyText(val, "Скопировано: " + val);
+    });
+  });
+
+  /* header scroll state */
+  var header = document.getElementById("siteHeader");
+  function onScroll(){
+    if (!header) return;
+    if (window.scrollY > 24) header.classList.add("scrolled");
+    else header.classList.remove("scrolled");
+  }
+  window.addEventListener("scroll", onScroll, {passive: true});
+  onScroll();
+
+  /* dropdown */
+  var drop = document.getElementById("navDrop");
+  var dropBtn = document.getElementById("navDropBtn");
+  if (drop && dropBtn) {
+    dropBtn.addEventListener("click", function(e){
+      e.stopPropagation();
+      var open = drop.classList.toggle("open");
+      dropBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    document.addEventListener("click", function(e){
+      if (drop.classList.contains("open") && !drop.contains(e.target)) {
+        drop.classList.remove("open");
+        dropBtn.setAttribute("aria-expanded", "false");
+      }
+    });
+    document.addEventListener("keydown", function(e){
+      if (e.key === "Escape" && drop.classList.contains("open")) {
+        drop.classList.remove("open");
+        dropBtn.setAttribute("aria-expanded", "false");
+        dropBtn.focus();
+      }
+    });
+  }
+
+  /* burger */
+  var burger = document.getElementById("burgerBtn");
+  var nav = document.getElementById("mainNav");
+  if (burger && nav) {
+    burger.addEventListener("click", function(){
+      var open = nav.classList.toggle("open");
+      burger.classList.toggle("open", open);
+      burger.setAttribute("aria-expanded", open ? "true" : "false");
+      burger.setAttribute("aria-label", open ? "Закрыть меню" : "Открыть меню");
+    });
+    var navLinks = nav.querySelectorAll("a");
+    Array.prototype.forEach.call(navLinks, function(a){
+      a.addEventListener("click", function(){
+        nav.classList.remove("open");
+        burger.classList.remove("open");
+        burger.setAttribute("aria-expanded", "false");
+        burger.setAttribute("aria-label", "Открыть меню");
+      });
+    });
+    document.addEventListener("keydown", function(e){
+      if (e.key === "Escape" && nav.classList.contains("open")) {
+        nav.classList.remove("open");
+        burger.classList.remove("open");
+        burger.setAttribute("aria-expanded", "false");
+        burger.focus();
+      }
+    });
+  }
+})();
+</script>
+</body>
+</html>
