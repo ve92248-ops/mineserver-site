@@ -237,9 +237,9 @@
 
   /* shop catalog */
   .shop-banner{
-    position:relative;display:flex;align-items:center;gap:18px;min-height:150px;
+    position:relative;display:flex;align-items:center;gap:18px;min-height:200px;
     border-radius:22px;overflow:hidden;border:1px solid var(--line);
-    background:#0b1022 url(assets/shop-banner.jpg) center 58%/cover no-repeat;
+    background:#0b1022 url(assets/shop-banner.jpg) center 48%/cover no-repeat;
     padding:20px 24px;
   }
   .shop-banner::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0b1022 0%,rgba(11,16,34,.95) 22%,rgba(11,16,34,.64) 46%,rgba(11,16,34,.18) 78%,rgba(11,16,34,.34) 100%)}
@@ -461,7 +461,6 @@
           <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
         </button>
         <div class="nav-drop-menu" id="navDropMenu" role="menu">
-          <a href="#about" role="menuitem">О сервере</a>
           <a href="play.html" role="menuitem">Как начать играть</a>
           <a href="#contacts" role="menuitem">Контакты</a>
         </div>
@@ -547,101 +546,6 @@
           </a>
         </div>
       </aside>
-    </div>
-  </section>
-
-  <!-- ======= HOW TO PLAY ======= -->
-  <section class="section" id="start">
-    <div class="container">
-      <div class="sec-head">
-        <h2 class="sec-title">Как начать играть</h2>
-        <p class="sec-sub">Сервер работает на Paper 1.21.11 и поддерживает Java и Bedrock Edition. Заходить можно с любой версии.</p>
-      </div>
-
-      <div class="tabs" role="tablist" aria-label="Версия Minecraft">
-        <button class="tab" id="tabJava" type="button" role="tab" aria-selected="true" aria-controls="panelJava">Java Edition</button>
-        <button class="tab" id="tabBedrock" type="button" role="tab" aria-selected="false" aria-controls="panelBedrock" tabindex="-1">Bedrock Edition</button>
-      </div>
-
-      <div class="panel" id="panelJava" role="tabpanel" aria-labelledby="tabJava">
-        <ol class="steps">
-          <li>Запустите Minecraft Java Edition 1.21.11.</li>
-          <li>Откройте «Сетевая игра» → «Добавить сервер».</li>
-          <li>В поле «Адрес сервера» вставьте <b>178.44.181.52</b> — порт 25565 подставится сам.</li>
-          <li>Нажмите «Готово» и подключитесь к серверу.</li>
-        </ol>
-        <div class="copy-row">
-          <div class="copy-field">
-            <span>Адрес</span>
-            <b>178.44.181.52</b>
-            <button class="copy-btn" type="button" data-copy="178.44.181.52">Копировать</button>
-          </div>
-          <div class="copy-field">
-            <span>Порт</span>
-            <b>25565</b>
-            <button class="copy-btn" type="button" data-copy="25565">Копировать</button>
-          </div>
-        </div>
-        <p class="panel-note">Тот же адрес по имени: 178.44.181.52.sslip.io</p>
-      </div>
-
-      <div class="panel" id="panelBedrock" role="tabpanel" aria-labelledby="tabBedrock" hidden>
-        <ol class="steps">
-          <li>Запустите Minecraft Bedrock Edition (телефон, консоль или Windows).</li>
-          <li>Откройте «Играть» → «Серверы» → «Добавить сервер».</li>
-          <li>Адрес сервера: <b>178.44.181.52</b>, порт: <b>19132</b>.</li>
-          <li>Сохраните сервер и подключитесь.</li>
-        </ol>
-        <div class="copy-row">
-          <div class="copy-field">
-            <span>Адрес</span>
-            <b>178.44.181.52</b>
-            <button class="copy-btn" type="button" data-copy="178.44.181.52">Копировать</button>
-          </div>
-          <div class="copy-field">
-            <span>Порт</span>
-            <b>19132</b>
-            <button class="copy-btn" type="button" data-copy="19132">Копировать</button>
-          </div>
-        </div>
-        <p class="panel-note">Bedrock подключается через Geyser — заходите прямо из игры, без модов.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ======= ABOUT ======= -->
-  <section class="section" id="about">
-    <div class="container">
-      <div class="sec-head">
-        <h2 class="sec-title">О сервере</h2>
-        <p class="sec-sub">MineServer — выживание и мини-игры на Paper 1.21.11.</p>
-      </div>
-      <div class="facts">
-        <div class="fact">
-          <span class="fact-k">Слоты</span>
-          <b>1000</b>
-          <small>игроков онлайн</small>
-        </div>
-        <div class="fact">
-          <span class="fact-k">Версия</span>
-          <b>1.21.11</b>
-          <small>Paper</small>
-        </div>
-        <div class="fact">
-          <span class="fact-k">Платформы</span>
-          <b>Java и Bedrock</b>
-          <small>Geyser</small>
-        </div>
-        <div class="fact">
-          <span class="fact-k">Мини-игры</span>
-          <b>«Маньяк»</b>
-          <small>скоро</small>
-        </div>
-      </div>
-      <p class="about-text">
-        Основной режим — выживание на чистом ванильном мире. Сервер работает круглосуточно, вход бесплатный.
-        Мини-игра «Маньяк» сейчас дорабатывается и вернётся в лобби позже.
-      </p>
     </div>
   </section>
 
