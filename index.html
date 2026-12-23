@@ -310,6 +310,22 @@
   .pay-prod img{width:56px;height:56px;border-radius:10px;object-fit:cover;flex:0 0 auto}
   .pay-prod b{display:block;font-size:16px;font-weight:800}
   .pay-prod span{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+  .pay-terms{margin:0 0 16px}
+  .pay-terms[hidden]{display:none}
+  .pay-terms-label{text-transform:none;letter-spacing:0;font-size:15px;font-weight:600;color:#a8b0c2;margin:0 0 10px}
+  .pay-terms-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .pay-term{
+    position:relative;padding:14px 6px;border-radius:12px;border:1px solid rgba(255,255,255,.08);
+    background:#0b1122;color:#c7cede;font:inherit;font-size:15px;font-weight:700;cursor:pointer;
+    text-align:center;line-height:1.2;transition:border-color .15s ease,background .15s ease,color .15s ease;
+  }
+  .pay-term:hover{border-color:rgba(255,255,255,.22)}
+  .pay-term.selected{background:var(--red-2);border-color:var(--red-2);color:#fff;font-weight:800;box-shadow:0 10px 22px rgba(226,43,43,.28)}
+  .pay-term-badge{
+    position:absolute;top:-11px;right:-6px;background:var(--gold);color:#1c1503;
+    font-size:10px;font-weight:900;letter-spacing:.04em;padding:3px 8px;border-radius:999px;
+    box-shadow:0 4px 10px rgba(0,0,0,.35);
+  }
   .pay-label{display:block;font-size:12.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:14px 0 6px}
   .pay-input{
     width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);
@@ -430,6 +446,8 @@
     .pay-methods{gap:8px}
     .pay-method{padding:8px}
     .pay-method small{font-size:10.5px}
+    .pay-term{font-size:13px;padding:12px 4px;border-radius:10px}
+    .pay-terms-row{gap:8px}
     .pay-qr-box img{width:220px}
     .section{padding:56px 0}
     .panel{padding:18px 16px}
@@ -660,6 +678,15 @@
         </div>
       </div>
 
+      <div class="pay-terms" id="payTerms" hidden>
+        <div class="pay-label pay-terms-label" id="payTermsLabel">Выберите срок</div>
+        <div class="pay-terms-row" role="radiogroup" aria-labelledby="payTermsLabel">
+          <button type="button" class="pay-term" data-term="30" role="radio" aria-checked="false">30 дней</button>
+          <button type="button" class="pay-term selected" data-term="90" role="radio" aria-checked="true"><span class="pay-term-badge">ХИТ</span>90 дней</button>
+          <button type="button" class="pay-term" data-term="forever" role="radio" aria-checked="false">Навсегда</button>
+        </div>
+      </div>
+
       <label class="pay-label" for="payNick">Ник в Minecraft</label>
       <input class="pay-input" id="payNick" type="text" maxlength="16" placeholder="Steve" autocomplete="off" spellcheck="false" aria-describedby="payNickErr">
       <p class="pay-err" id="payNickErr" role="alert" hidden>Ник — только латиница, цифры и «_», от 3 до 16 символов</p>
@@ -861,15 +888,19 @@
   });
 
   /* shop catalog */
+  /* price — цена «Навсегда»; p30 и p90 — цены за 30 и 90 дней (для привилегий) */
   var SHOP_ITEMS = [
-    {cat:"privilege", name:"Герцог", price:"1 699", img:"assets/shop-gercog.jpg"},
-    {cat:"privilege", name:"Князь", price:"899", img:"assets/shop-knyaz.jpg"},
-    {cat:"privilege", name:"Принц", price:"799", img:"assets/shop-prints.jpg"},
-    {cat:"privilege", name:"Титан", price:"699", img:"assets/shop-titan.jpg"},
-    {cat:"privilege", name:"Элита", price:"599", img:"assets/shop-elita.jpg"},
-    {cat:"privilege", name:"Глава", price:"499", img:"assets/shop-glava.jpg"},
-    {cat:"privilege", name:"Страж", price:"149", img:"assets/shop-strazh.jpg"},
-    {cat:"privilege", name:"Барон", price:"79", img:"assets/shop-baron.jpg"},
+    {cat:"privilege", name:"OVERLORD", price:"3 999", p30:"1 600", p90:"3 199", img:"assets/shop-overlord.jpg"},
+    {cat:"privilege", name:"DRAGON", price:"2 999", p30:"1 200", p90:"2 399", img:"assets/shop-dragon.jpg"},
+    {cat:"privilege", name:"MAGISTER", price:"2 199", p30:"880", p90:"1 759", img:"assets/shop-magister.jpg"},
+    {cat:"privilege", name:"Герцог", price:"1 699", p30:"680", p90:"1 359", img:"assets/shop-gercog.jpg"},
+    {cat:"privilege", name:"Князь", price:"899", p30:"360", p90:"719", img:"assets/shop-knyaz.jpg"},
+    {cat:"privilege", name:"Принц", price:"799", p30:"320", p90:"639", img:"assets/shop-prints.jpg"},
+    {cat:"privilege", name:"Титан", price:"699", p30:"280", p90:"559", img:"assets/shop-titan.jpg"},
+    {cat:"privilege", name:"Элита", price:"599", p30:"240", p90:"479", img:"assets/shop-elita.jpg"},
+    {cat:"privilege", name:"Глава", price:"499", p30:"200", p90:"399", img:"assets/shop-glava.jpg"},
+    {cat:"privilege", name:"Страж", price:"149", p30:"60", p90:"119", img:"assets/shop-strazh.jpg"},
+    {cat:"privilege", name:"Барон", price:"79", p30:"32", p90:"63", img:"assets/shop-baron.jpg"},
     {cat:"currency", name:"Токены", price:"1", img:"assets/shop-tokens.jpg"},
     {cat:"currency", name:"Энергия", price:"49", img:"assets/shop-energy.jpg"},
     {cat:"subscription", name:"Подписка «Премиум»", price:"299", img:"assets/shop-lock.jpg"},
@@ -890,7 +921,7 @@
     return '<article class="prod">'
       + '<div class="prod-img"><img src="' + it.img + '" alt="' + it.name + '" width="800" height="800"></div>'
       + '<h3 class="prod-name">' + it.name + '</h3>'
-      + '<button class="prod-buy" type="button" data-buy="' + it.name + '">Купить от ' + it.price + ' ₽ <span aria-hidden="true">↗</span></button>'
+      + '<button class="prod-buy" type="button" data-buy="' + it.name + '">Купить от ' + (it.p30 || it.price) + ' ₽ <span aria-hidden="true">↗</span></button>'
       + '</article>';
   }
   function renderShop(){
@@ -935,7 +966,7 @@
   var PAY_API = "https://dematrixshop.onrender.com";
   var payModal = document.getElementById("payModal");
   var payNickInput = document.getElementById("payNick");
-  var payState = {item:null, method:"sbp", orderId:null, pollTimer:null, busy:false};
+  var payState = {item:null, method:"sbp", term:"90", orderId:null, pollTimer:null, busy:false};
 
   function payEl(id){ return document.getElementById(id); }
   function showErr(id, text){ var el = payEl(id); if (el) { if (text) el.textContent = text; el.hidden = false; } }
@@ -979,15 +1010,45 @@
     };
   }
 
+  /* Срок привилегии: 30 дней / 90 дней (ХИТ) / Навсегда.
+     Цена «Навсегда» — поле price, цены за 30 и 90 дней — поля p30 и p90 товара. */
+  function payIsPrivilege(it){ return !!(it && it.cat === "privilege"); }
+  function payTermLabel(t){ return t === "30" ? "30 дней" : (t === "forever" ? "Навсегда" : "90 дней"); }
+  function payPriceRaw(it, t){
+    if (!it) return 0;
+    var src = it.price;
+    if (payIsPrivilege(it)) {
+      if (t === "30" && it.p30) src = it.p30;
+      else if (t === "90" && it.p90) src = it.p90;
+    }
+    return Number(String(src).replace(/\s/g, "")) || 0;
+  }
+  function payFmt(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " "); }
+  function payApplyTerms(){
+    var box = payEl("payTerms");
+    if (!box) return;
+    var priv = payIsPrivilege(payState.item);
+    box.hidden = !priv;
+    if (!priv) return;
+    var btns = box.querySelectorAll(".pay-term");
+    Array.prototype.forEach.call(btns, function(b){
+      var sel = b.getAttribute("data-term") === payState.term;
+      b.classList.toggle("selected", sel);
+      b.setAttribute("aria-checked", sel ? "true" : "false");
+    });
+  }
+
   function openPayFlow(item){
     if (!payModal || !item) return;
     payState.item = item;
+    payState.term = payIsPrivilege(item) ? "90" : "";
     payState.orderId = null;
     payState.busy = false;
     var img = payEl("payProdImg"), nm = payEl("payProdName"), pr = payEl("payProdPrice");
     if (img) { img.src = item.img; img.alt = item.name; }
     if (nm) nm.textContent = item.name;
-    if (pr) pr.textContent = item.price + " ₽";
+    if (pr) pr.textContent = payFmt(payPriceRaw(item, payState.term)) + " ₽";
+    payApplyTerms();
     if (payNickInput) { payNickInput.value = ""; payNickInput.removeAttribute("aria-invalid"); }
     hideErr("payNickErr"); hideErr("payMethodErr"); hideErr("payError"); hideErr("payQrError");
     payApplyMethods();
@@ -1017,7 +1078,7 @@
     var t = payEl("payQrTitle");
     if (t) t.textContent = info.title;
     var sum = payEl("payQrSum");
-    if (sum) sum.textContent = payState.item ? (payState.item.price + " ₽") : "";
+    if (sum) sum.textContent = payState.item ? (payFmt(payOrderSum()) + " ₽") : "";
     var q = payEl("payQrImg");
     if (q) { q.src = info.img; q.alt = info.title; }
     var n = payEl("payQrNote");
@@ -1027,8 +1088,7 @@
   }
 
   function payOrderSum(){
-    if (!payState.item) return 0;
-    return Number(String(payState.item.price).replace(/\s/g, "")) || 0;
+    return payPriceRaw(payState.item, payState.term);
   }
 
   function onPayPaid(){
@@ -1039,18 +1099,21 @@
     hideErr("payQrError");
     var nick = payNickInput ? payNickInput.value.trim() : "";
     var item = payState.item;
+    var sumNow = payOrderSum();
+    var details = [{label: "Minecraft · Ник", value: nick}];
+    if (payIsPrivilege(item)) details.push({label: "Срок", value: payTermLabel(payState.term)});
     fetch(PAY_API + "/api/orders", {
       method: "POST",
       headers: {"Content-Type": "application/json"},
       body: JSON.stringify({
-        sum: payOrderSum(),
+        sum: sumNow,
         items: [],
-        names: ["MineServer — " + item.name + " (" + item.price + " ₽)"],
+        names: ["MineServer — " + item.name + " (" + payFmt(sumNow) + " ₽)"],
         user: nick,
         uid: "",
         email: "",
         method: payState.method,
-        details: [{label: "Minecraft · Ник", value: nick}]
+        details: details
       })
     }).then(function(r){ return r.json(); }).then(function(j){
       if (j && j.error === "pay_method_blocked") {
@@ -1130,6 +1193,18 @@
   if (payMethodSb) payMethodSb.addEventListener("click", function(){ payState.method = "sbp"; payApplyMethods(); });
   var payMethodTb = payEl("payMethodTbank");
   if (payMethodTb) payMethodTb.addEventListener("click", function(){ payState.method = "tbank"; payApplyMethods(); });
+  var payTermBtns = payModal ? payModal.querySelectorAll(".pay-term") : [];
+  Array.prototype.forEach.call(payTermBtns, function(b){
+    b.addEventListener("click", function(){
+      if (!payState.item || !payIsPrivilege(payState.item)) return;
+      var t = b.getAttribute("data-term");
+      if (!t || t === payState.term) return;
+      payState.term = t;
+      payApplyTerms();
+      var pr = payEl("payProdPrice");
+      if (pr) pr.textContent = payFmt(payPriceRaw(payState.item, payState.term)) + " ₽";
+    });
+  });
   if (payNickInput) payNickInput.addEventListener("input", function(){ if (payNickInput.getAttribute("aria-invalid") === "true") payValidateNick(); });
   if (payModal) payModal.addEventListener("click", function(e){ if (e.target === payModal) closePayModal(); });
   document.addEventListener("keydown", function(e){ if (e.key === "Escape" && payModal && !payModal.hidden) closePayModal(); });
