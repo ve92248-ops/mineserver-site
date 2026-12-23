@@ -562,6 +562,16 @@
   .pay-hint{margin:8px 0 0;font-size:12.5px;line-height:1.4;font-weight:600;color:var(--muted)}
   .pay-hint.ok{color:#6ee7a8}.pay-hint.warn{color:#f4c14f}.pay-hint.bad{color:#ff8080}
 
+  /* DemCoins purchase */
+  .pay-coins{margin:0 0 16px}
+  .pay-coins-row{display:flex;align-items:center;gap:8px}
+  .pay-coins-row .pay-input{flex:1 1 auto;min-width:0;font-weight:800}
+  .pay-coins-unit{flex:0 0 auto;color:var(--muted);font-size:13px;font-weight:700}
+  .pay-coins-quick{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .pay-coins-quick button{background:#151d36;border:1px solid var(--line);color:#dfe3f2;border-radius:99px;padding:6px 11px;font:inherit;font-size:12px;font-weight:800;cursor:pointer}
+  .pay-coins-quick button:hover{border-color:rgba(255,255,255,.42);background:#1b2545}
+  .pay-coins-summary{margin:9px 0 0;color:#cfd6ea;font-size:12.5px;line-height:1.45;font-weight:600}
+
 </style>
 </head>
 <body>
@@ -716,6 +726,10 @@
             <span class="cat-ico c-green" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#fff"><path d="m12 2 9 6-9 14L3 8Zm0 4.2L7.6 9 12 15.6 16.4 9Z"/></svg></span>
             Валюта
           </button>
+          <button class="cat-btn" type="button" data-cat="cases">
+            <span class="cat-ico c-red" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#fff"><path d="M4 9h16v11a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1Zm8 2v9h2v-9ZM4 5c0-2 3-3 8-3s8 1 8 3v3H4Z"/></svg></span>
+            Кейсы
+          </button>
           <button class="cat-btn" type="button" data-cat="subscription">
             <span class="cat-ico c-amber" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm1 4v5.6l4 2.4-1 1.7-5-3V6Z"/></svg></span>
             Подписки
@@ -732,7 +746,7 @@
           <p class="shop-empty" id="shopEmpty" hidden>Ничего не найдено — измените запрос или выберите другую категорию.</p>
         </div>
       </div>
-      <p class="demo-note">Оплата: СБП или Т-Банк по QR-коду. После перевода администратор проверяет платёж и выдаёт привилегию на сервере.</p>
+      <p class="demo-note">Оплата: СБП или Т-Банк по QR-коду. После перевода администратор проверяет платёж и выдаёт товар или привилегию на сервере.</p>
     </div>
   </section>
 
@@ -885,6 +899,23 @@
         </div>
       </div>
 
+      <div class="pay-coins" id="payCoinsBox" hidden>
+        <label class="pay-label" for="payCoinsAmount">Сколько ДемКоинов купить</label>
+        <div class="pay-coins-row">
+          <input class="pay-input" id="payCoinsAmount" type="number" min="1" max="6000" step="1" value="1499" inputmode="numeric" aria-describedby="payCoinsSummary payCoinsErr">
+          <span class="pay-coins-unit">коинов (1 ₽ = 1 коин)</span>
+        </div>
+        <div class="pay-coins-quick">
+          <button type="button" data-coins="100">100</button>
+          <button type="button" data-coins="500">500</button>
+          <button type="button" data-coins="1499">1 499</button>
+          <button type="button" data-coins="1999">1 999</button>
+          <button type="button" data-coins="6000">6 000</button>
+        </div>
+        <p class="pay-coins-summary" id="payCoinsSummary"></p>
+        <p class="pay-err" id="payCoinsErr" role="alert" hidden></p>
+      </div>
+
       <label class="pay-label" for="payNick">Ник в Minecraft</label>
       <input class="pay-input" id="payNick" type="text" maxlength="16" placeholder="Steve" autocomplete="off" spellcheck="false" aria-describedby="payNickErr payNickStatus">
       <p class="pay-err" id="payNickErr" role="alert" hidden>Ник — только латиница, цифры и «_», от 3 до 16 символов</p>
@@ -912,7 +943,7 @@
       <p class="pay-err" id="payError" role="alert" hidden></p>
 
       <button type="button" class="pay-submit" id="paySubmit">Перейти к оплате</button>
-      <p class="pay-note">После перевода администратор проверит оплату и выдаст привилегию на сервере. Ник вводите точно как в игре.</p>
+      <p class="pay-note">После перевода администратор проверит оплату и выдаст товар или привилегию на сервере. Ник вводите точно как в игре.</p>
     </div>
 
     <div class="pay-step" id="payStepQr" hidden>
@@ -938,7 +969,7 @@
         <li id="psWork">Выдача привилегии</li>
         <li id="psDone">Готово — выдано на сервере</li>
       </ol>
-      <p class="pay-note">Окно можно закрыть — администратор проверит перевод и выдаст привилегию. Статус заявки можно уточнить в поддержке.</p>
+      <p class="pay-note">Окно можно закрыть — администратор проверит перевод и выдаст товар или привилегию. Статус заявки можно уточнить в поддержке.</p>
       <button type="button" class="pay-submit" id="payDoneBtn">Понятно</button>
     </div>
   </div>
@@ -1164,6 +1195,10 @@
     {cat:"privilege", name:"Барон", price:"79", p30:"32", p90:"63", img:"assets/shop-baron.jpg"},
     {cat:"currency", name:"Токены", price:"1", img:"assets/shop-tokens.jpg"},
     {cat:"currency", name:"Энергия", price:"49", img:"assets/shop-energy.jpg"},
+    {cat:"currency", name:"ДемКоины", price:"1", img:"assets/shop-demcoins.svg", kind:"demcoins"},
+    {cat:"cases", name:"Кейс с донатом", price:"69", img:"assets/shop-donate-case.svg", kind:"case", caseCount:1},
+    {cat:"cases", name:"3 кейса с донатом", price:"207", img:"assets/shop-donate-case.svg", kind:"case", caseCount:3},
+    {cat:"cases", name:"10 кейсов с донатом", price:"690", img:"assets/shop-donate-case.svg", kind:"case", caseCount:10},
     {cat:"subscription", name:"Подписка «Премиум»", price:"299", img:"assets/shop-lock.jpg"},
     {cat:"service", name:"Смена ника", price:"99", img:"assets/shop-service.jpg"}
   ];
@@ -1179,10 +1214,11 @@
     return "товаров";
   }
   function shopCardHtml(it){
+    var buyPrice = it.kind === "demcoins" ? "от 1 ₽" : ((it.kind === "case" ? it.price : (it.p30 || it.price)) + " ₽");
     return '<article class="prod">'
       + '<div class="prod-img"><img src="' + it.img + '" alt="' + it.name + '" width="800" height="800"></div>'
       + '<h3 class="prod-name">' + it.name + '</h3>'
-      + '<button class="prod-buy" type="button" data-buy="' + it.name + '">Купить от ' + (it.p30 || it.price) + ' ₽ <span aria-hidden="true">↗</span></button>'
+      + '<button class="prod-buy" type="button" data-buy="' + it.name + '">Купить ' + buyPrice + ' <span aria-hidden="true">↗</span></button>'
       + '</article>';
   }
   function renderShop(){
@@ -1227,7 +1263,7 @@
   var PAY_API = "https://dematrixshop.onrender.com";
   var payModal = document.getElementById("payModal");
   var payNickInput = document.getElementById("payNick");
-  var payState = {item:null, method:"sbp", term:"90", orderId:null, pollTimer:null, busy:false};
+  var payState = {item:null, method:"sbp", term:"90", coins:1499, orderId:null, pollTimer:null, busy:false};
   var NICK_KEY = "mineserver_mc_nick";
   var PLAYERS_FALLBACK = ["Dematrix21", "Вуьфекш21"];
   var nickCheckTimer = null;
@@ -1412,17 +1448,61 @@
     });
   }
 
+  function payIsDemCoins(it){ return !!(it && it.kind === "demcoins"); }
+  function payCoinsRate(base){ if (base >= 1999) return 0.20; if (base >= 1499) return 0.10; return 0; }
+  function payCoinsBonus(base){ return Math.floor((Number(base) || 0) * payCoinsRate(base)); }
+  function payCoinsTotal(base){ return (Number(base) || 0) + payCoinsBonus(base); }
+  function payCoinsRecalc(showErr){
+    var box = payEl("payCoinsBox");
+    if (box) box.hidden = !payIsDemCoins(payState.item);
+    if (!payIsDemCoins(payState.item)) return true;
+    var input = payEl("payCoinsAmount");
+    var err = payEl("payCoinsErr");
+    var summary = payEl("payCoinsSummary");
+    var raw = String(input ? input.value : "").trim().replace(/\s/g, "");
+    var num = Number(raw);
+    var ok = raw !== "" && /^\d+$/.test(raw) && isFinite(num) && Math.floor(num) === num && num >= 1 && num <= 6000;
+    if (input) input.setAttribute("aria-invalid", ok ? "false" : "true");
+    if (err) { err.hidden = ok || !showErr; if (!ok && showErr) err.textContent = "Введите целое число от 1 до 6 000 ДемКоинов."; }
+    if (ok) payState.coins = num;
+    if (summary) {
+      if (ok) {
+        var rate = payCoinsRate(num);
+        var bonus = payCoinsBonus(num);
+        var total = payCoinsTotal(num);
+        summary.textContent = "Цена: " + payFmt(num) + " ₽ · Бонус +" + Math.round(rate * 100) + "%: " + payFmt(bonus) + " · Итого: " + payFmt(total) + " ДемКоинов";
+      } else {
+        summary.textContent = "1 коин = 1 ₽ · от 1 499 ₽ бонус +10% · от 1 999 ₽ бонус +20% · максимум 6 000 коинов";
+      }
+    }
+    var pr = payEl("payProdPrice");
+    if (pr) pr.textContent = ok ? (payFmt(num) + " ₽") : "—";
+    return ok;
+  }
+  function payApplyCoins(){
+    var box = payEl("payCoinsBox");
+    if (!box) return;
+    var dc = payIsDemCoins(payState.item);
+    box.hidden = !dc;
+    if (!dc) return;
+    if (!payState.coins || payState.coins < 1 || payState.coins > 6000) payState.coins = 1499;
+    var input = payEl("payCoinsAmount");
+    if (input) input.value = String(payState.coins);
+    payCoinsRecalc(false);
+  }
   function openPayFlow(item){
     if (!payModal || !item) return;
     payState.item = item;
     payState.term = payIsPrivilege(item) ? "90" : "";
+    payState.coins = payIsDemCoins(item) ? 1499 : 0;
     payState.orderId = null;
     payState.busy = false;
     var img = payEl("payProdImg"), nm = payEl("payProdName"), pr = payEl("payProdPrice");
     if (img) { img.src = item.img; img.alt = item.name; }
     if (nm) nm.textContent = item.name;
-    if (pr) pr.textContent = payFmt(payPriceRaw(item, payState.term)) + " ₽";
+    if (pr) pr.textContent = payFmt(payIsDemCoins(item) ? payState.coins : payPriceRaw(item, payState.term)) + " ₽";
     payApplyTerms();
+    payApplyCoins();
     if (payNickInput) {
       payNickInput.value = getSavedNick();
       payNickInput.removeAttribute("aria-invalid");
@@ -1430,6 +1510,7 @@
     var pasteInputOpen = payEl("payNickPaste");
     if (pasteInputOpen) pasteInputOpen.value = "";
     hideErr("payNickErr"); hideErr("payMethodErr"); hideErr("payError"); hideErr("payQrError");
+    var coinsErrOpen = payEl("payCoinsErr"); if (coinsErrOpen) coinsErrOpen.hidden = true;
     ++nickCheckSeq;
     setNickStatus("", "");
     if (payNickInput && NICK_RE.test(payNickInput.value.trim())) scheduleNickCheck(true);
@@ -1455,6 +1536,10 @@
 
   function onPaySubmit(){
     hideErr("payError");
+    if (payIsDemCoins(payState.item) && !payCoinsRecalc(true)) {
+      var coinsInput = payEl("payCoinsAmount"); if (coinsInput) coinsInput.focus();
+      return;
+    }
     if (!payValidateNick()) { if (payNickInput) payNickInput.focus(); return; }
     var nickNow = payNickInput ? payNickInput.value.trim() : "";
     saveNick(nickNow);
@@ -1473,6 +1558,10 @@
   }
 
   function payOrderSum(){
+    if (payIsDemCoins(payState.item)) {
+      if (!payCoinsRecalc(false)) return 0;
+      return payState.coins;
+    }
     return payPriceRaw(payState.item, payState.term);
   }
 
@@ -1487,6 +1576,16 @@
     var sumNow = payOrderSum();
     var details = [{label: "Minecraft · Ник", value: nick}];
     if (payIsPrivilege(item)) details.push({label: "Срок", value: payTermLabel(payState.term)});
+    if (payIsDemCoins(item)) {
+      var coinsBase = payCoinsRecalc(true) ? payState.coins : 0;
+      var coinsRate = payCoinsRate(coinsBase);
+      var coinsBonus = payCoinsBonus(coinsBase);
+      var coinsTotal = payCoinsTotal(coinsBase);
+      details.push({label: "ДемКоины", value: payFmt(coinsTotal) + " шт. (база " + payFmt(coinsBase) + ", бонус +" + Math.round(coinsRate * 100) + "%)"});
+      details.push({label: "ДемКоины (кол-во)", value: String(coinsTotal)});
+    } else if (item.kind === "case") {
+      details.push({label: "Кейсы", value: String(item.caseCount || 1)});
+    }
     fetch(PAY_API + "/api/orders", {
       method: "POST",
       headers: {"Content-Type": "application/json"},
@@ -1510,7 +1609,10 @@
       if (!j || !j.order || !j.order.id) throw new Error("bad response");
       payState.orderId = j.order.id;
       saveNick(nick);
-      addRecentBuy(nick, item.name + (payIsPrivilege(item) ? " · " + payTermLabel(payState.term) : ""));
+      var recentLabel = item.name;
+      if (payIsDemCoins(item)) recentLabel = "ДемКоины ×" + payFmt(payCoinsTotal(payState.coins));
+      else if (payIsPrivilege(item)) recentLabel += " · " + payTermLabel(payState.term);
+      addRecentBuy(nick, recentLabel);
       var oid = payEl("payOrderId");
       if (oid) oid.textContent = j.order.id;
       setPayStatus("created");
@@ -1525,9 +1627,9 @@
 
   var PAY_STATUS_TEXT = {
     created: "Заявка создана. Ожидаем подтверждение оплаты администратором…",
-    paid: "Оплата подтверждена. Привилегия скоро будет выдана на сервере.",
-    processing: "Заявка в работе — администратор уже выдаёт привилегию.",
-    done: "Готово! Привилегия выдана на сервере.",
+    paid: "Оплата подтверждена. Товар скоро будет выдан на сервере.",
+    processing: "Заявка в работе — администратор уже выдаёт товар.",
+    done: "Готово! Товар выдан на сервере.",
     cancelled: "Заявка отклонена. Если перевод был выполнен, напишите в поддержку в Telegram."
   };
   function setPayStatus(status){
@@ -1590,6 +1692,21 @@
       payApplyTerms();
       var pr = payEl("payProdPrice");
       if (pr) pr.textContent = payFmt(payPriceRaw(payState.item, payState.term)) + " ₽";
+    });
+  });
+  var payCoinsInput = payEl("payCoinsAmount");
+  if (payCoinsInput) {
+    payCoinsInput.addEventListener("input", function(){ payCoinsRecalc(false); });
+    payCoinsInput.addEventListener("blur", function(){ payCoinsRecalc(true); });
+  }
+  var payCoinsQuick = payModal ? payModal.querySelectorAll("[data-coins]") : [];
+  Array.prototype.forEach.call(payCoinsQuick, function(b){
+    b.addEventListener("click", function(){
+      var input = payEl("payCoinsAmount");
+      if (!input) return;
+      input.value = b.getAttribute("data-coins");
+      payCoinsRecalc(false);
+      var err = payEl("payCoinsErr"); if (err) err.hidden = true;
     });
   });
   if (payNickInput) {

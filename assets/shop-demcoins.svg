@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="38%" r="75%">
+      <stop offset="0" stop-color="#3a1c2e"/>
+      <stop offset="0.55" stop-color="#171024"/>
+      <stop offset="1" stop-color="#080b16"/>
+    </radialGradient>
+    <linearGradient id="coin" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffe98a"/>
+      <stop offset="0.45" stop-color="#f7b531"/>
+      <stop offset="1" stop-color="#b66a09"/>
+    </linearGradient>
+    <linearGradient id="coinIn" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff3b0"/>
+      <stop offset="1" stop-color="#e09a1c"/>
+    </linearGradient>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="22" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="800" height="800" fill="url(#bg)"/>
+  <circle cx="400" cy="365" r="280" fill="#ff3d5f" opacity="0.13"/>
+  <circle cx="400" cy="365" r="220" fill="none" stroke="#ffb347" stroke-opacity="0.24" stroke-width="2" stroke-dasharray="10 14"/>
+  <g filter="url(#glow)">
+    <circle cx="400" cy="350" r="170" fill="url(#coin)" stroke="#7e4706" stroke-width="14"/>
+    <circle cx="400" cy="350" r="142" fill="url(#coinIn)" stroke="#f9d867" stroke-width="6"/>
+    <circle cx="400" cy="350" r="118" fill="none" stroke="#9f5d0a" stroke-width="4" stroke-dasharray="16 10" opacity="0.55"/>
+    <text x="400" y="398" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-size="138" font-weight="900" fill="#7b4205" opacity="0.38">Д</text>
+    <text x="396" y="390" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-size="138" font-weight="900" fill="#6e3904">Д</text>
+  </g>
+  <text x="400" y="642" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-size="82" font-weight="900" letter-spacing="3" fill="#ffffff">ДЕМКОИНЫ</text>
+  <text x="400" y="702" text-anchor="middle" font-family="Arial, sans-serif" font-size="30" font-weight="700" letter-spacing="5" fill="#ffbf5a">1 КОИН = 1 ₽ · БОНУС ДО +20%</text>
+</svg>

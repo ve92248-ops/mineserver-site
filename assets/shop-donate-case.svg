@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="38%" r="78%">
+      <stop offset="0" stop-color="#4a1320"/>
+      <stop offset="0.55" stop-color="#1d0d18"/>
+      <stop offset="1" stop-color="#070a13"/>
+    </radialGradient>
+    <linearGradient id="chest" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff6b4a"/>
+      <stop offset="0.45" stop-color="#c7282d"/>
+      <stop offset="1" stop-color="#74101c"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff0a0"/>
+      <stop offset="1" stop-color="#d68d10"/>
+    </linearGradient>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="20" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="800" height="800" fill="url(#bg)"/>
+  <circle cx="400" cy="360" r="250" fill="#ff3d3d" opacity="0.13"/>
+  <circle cx="400" cy="360" r="200" fill="none" stroke="#ffc04d" stroke-opacity="0.25" stroke-width="2" stroke-dasharray="10 14"/>
+  <g filter="url(#glow)">
+    <rect x="205" y="330" width="390" height="200" rx="24" fill="url(#chest)" stroke="#ffcf70" stroke-width="10"/>
+    <path d="M205 350c0-80 78-130 195-130s195 50 195 130v42H205z" fill="url(#chest)" stroke="#ffcf70" stroke-width="10"/>
+    <rect x="205" y="380" width="390" height="28" fill="url(#gold)"/>
+    <rect x="365" y="355" width="70" height="84" rx="10" fill="url(#gold)" stroke="#8e5608" stroke-width="5"/>
+    <circle cx="400" cy="398" r="11" fill="#5d3304"/>
+    <path d="M400 406v20" stroke="#5d3304" stroke-width="8" stroke-linecap="round"/>
+    <path d="M400 205l16 34 37 5-27 26 7 37-33-18-33 18 7-37-27-26 37-5z" fill="#ffd86b" opacity="0.9"/>
+  </g>
+  <text x="400" y="625" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-size="74" font-weight="900" fill="#ffffff">КЕЙС С ДОНАТОМ</text>
+  <text x="400" y="690" text-anchor="middle" font-family="Arial, sans-serif" font-size="34" font-weight="800" letter-spacing="4" fill="#ffc857">ОТ 69 ₽</text>
+</svg>
