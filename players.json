@@ -1,0 +1,8 @@
+{
+  "updatedAt": "2026-12-24",
+  "source": "MinecraftServer/usercache.json",
+  "players": [
+    { "name": "Dematrix21", "uuid": "c639d1da-a9fa-3367-a6c9-1436897f4bcb" },
+    { "name": "Вуьфекш21", "uuid": "49f90ad0-646a-3acf-a74c-fe933abe2e18" }
+  ]
+}

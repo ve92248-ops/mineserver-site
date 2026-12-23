@@ -538,6 +538,30 @@
     .mon-srv-bar{width:100%;order:5}
   }
 
+  /* recent purchases ticker */
+  .recent-strip{background:linear-gradient(90deg,#080d1c,#0d1429 50%,#080d1c);border-bottom:1px solid var(--line);overflow:hidden}
+  .recent-inner{display:flex;align-items:center;gap:14px;padding:9px 0;min-width:0}
+  .recent-label{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:900;letter-spacing:.05em;text-transform:uppercase;color:#fff;white-space:nowrap;padding:7px 13px;border-radius:999px;background:linear-gradient(135deg,#e23d3d,#b11f1f);box-shadow:0 8px 20px rgba(226,61,61,.25)}
+  .recent-label span{color:#ffe1a3}
+  .recent-viewport{flex:1 1 auto;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+  .recent-track{display:inline-flex;align-items:center;gap:10px;width:max-content;white-space:nowrap;animation:recentMarquee 38s linear infinite}
+  .recent-strip:hover .recent-track{animation-play-state:paused}
+  .recent-pill{display:inline-flex;align-items:center;gap:9px;padding:5px 13px 5px 6px;border-radius:999px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.045);color:#cfd6ea;font-size:12.5px;font-weight:600}
+  .recent-pill b{color:#fff;font-weight:800}
+  .recent-avatar{width:24px;height:24px;border-radius:7px;overflow:hidden;flex:0 0 auto;background:linear-gradient(135deg,#2a355e,#1a2244);display:grid;place-items:center}
+  .recent-avatar img{width:100%;height:100%;object-fit:cover;display:block}
+  @keyframes recentMarquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  @media (prefers-reduced-motion:reduce){.recent-track{animation:none}.recent-viewport{overflow-x:auto}}
+  @media (max-width:720px){.recent-label{font-size:11px;padding:6px 10px}.recent-inner{gap:9px}.recent-track{animation-duration:28s}}
+
+  /* payment nickname paste/check */
+  .pay-paste-row{display:flex;gap:8px;align-items:stretch}
+  .pay-paste-row .pay-input{flex:1 1 auto;min-width:0}
+  .pay-paste-btn{flex:0 0 auto;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:#151d36;color:#fff;font:inherit;font-size:13px;font-weight:800;cursor:pointer;transition:border-color .15s ease,background .15s ease}
+  .pay-paste-btn:hover{border-color:rgba(255,255,255,.4);background:#1b2545}
+  .pay-hint{margin:8px 0 0;font-size:12.5px;line-height:1.4;font-weight:600;color:var(--muted)}
+  .pay-hint.ok{color:#6ee7a8}.pay-hint.warn{color:#f4c14f}.pay-hint.bad{color:#ff8080}
+
 </style>
 </head>
 <body>
@@ -572,6 +596,15 @@
     </div>
   </div>
 </header>
+
+<div class="recent-strip" id="recentBuys" aria-label="Недавно купили">
+  <div class="container recent-inner">
+    <div class="recent-label">Недавно <span>купили</span></div>
+    <div class="recent-viewport">
+      <div class="recent-track" id="recentTrack"></div>
+    </div>
+  </div>
+</div>
 
 <main>
   <!-- ======= HERO ======= -->
@@ -853,8 +886,15 @@
       </div>
 
       <label class="pay-label" for="payNick">Ник в Minecraft</label>
-      <input class="pay-input" id="payNick" type="text" maxlength="16" placeholder="Steve" autocomplete="off" spellcheck="false" aria-describedby="payNickErr">
+      <input class="pay-input" id="payNick" type="text" maxlength="16" placeholder="Steve" autocomplete="off" spellcheck="false" aria-describedby="payNickErr payNickStatus">
       <p class="pay-err" id="payNickErr" role="alert" hidden>Ник — только латиница, цифры и «_», от 3 до 16 символов</p>
+
+      <label class="pay-label" for="payNickPaste">Вставить ник</label>
+      <div class="pay-paste-row">
+        <input class="pay-input" id="payNickPaste" type="text" maxlength="120" placeholder="Вставьте ник из буфера или сообщения" autocomplete="off" spellcheck="false">
+        <button type="button" class="pay-paste-btn" id="payPasteBtn">Вставить</button>
+      </div>
+      <p class="pay-hint" id="payNickStatus" role="status" aria-live="polite" hidden></p>
 
       <div class="pay-label" id="payMethodLabel">Способ оплаты</div>
       <div class="pay-methods" role="radiogroup" aria-labelledby="payMethodLabel">
@@ -956,6 +996,62 @@
       copyText(val, msg);
     });
   });
+
+  /* recent purchases ticker */
+  var RECENT_KEY = "mineserver_recent_buys";
+  var RECENT_DEMO = [
+    {nick:"Dematrix21", item:"Привилегия «Герцог»"},
+    {nick:"Steve_2026", item:"5 × Токены"},
+    {nick:"AlexCraft", item:"Подписка «Премиум»"},
+    {nick:"Maks_Play", item:"3 × Энергия"},
+    {nick:"Nikita_88", item:"Привилегия «Князь»"},
+    {nick:"Kotik_777", item:"10 × Токены"},
+    {nick:"Pro_Gamer", item:"Привилегия «Титан»"},
+    {nick:"Lera_2026", item:"Подписка «Премиум»"}
+  ];
+  function msEsc(s){
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+  function maskNick(nick){
+    var s = String(nick || "").trim();
+    if (!s) return "Игрок";
+    if (s.length <= 4) return s.charAt(0) + "***";
+    return s.slice(0, 2) + "***" + s.slice(-2);
+  }
+  function getRecentBuys(){
+    var saved = [];
+    try {
+      var raw = JSON.parse(localStorage.getItem(RECENT_KEY) || "[]");
+      if (Array.isArray(raw)) saved = raw.filter(function(x){ return x && x.nick && x.item; }).slice(0, 8);
+    } catch(e) { saved = []; }
+    return saved.concat(RECENT_DEMO).slice(0, 12);
+  }
+  function recentPillHtml(b){
+    var img = "https://mc-heads.net/avatar/" + encodeURIComponent(b.nick) + "/32";
+    return '<span class="recent-pill">'
+      + '<span class="recent-avatar"><img src="' + img + '" alt="" width="24" height="24" loading="lazy" onerror="this.remove()"></span>'
+      + '<span class="recent-text"><b>' + msEsc(maskNick(b.nick)) + '</b> — ' + msEsc(b.item) + '</span>'
+      + '</span>';
+  }
+  function renderRecentBuys(){
+    var track = document.getElementById("recentTrack");
+    if (!track) return;
+    var one = getRecentBuys().map(recentPillHtml).join("");
+    track.innerHTML = one + one;
+  }
+  function addRecentBuy(nick, itemName){
+    var list = [];
+    try {
+      list = JSON.parse(localStorage.getItem(RECENT_KEY) || "[]");
+      if (!Array.isArray(list)) list = [];
+    } catch(e) { list = []; }
+    list.unshift({nick: nick, item: itemName, ts: Date.now()});
+    try { localStorage.setItem(RECENT_KEY, JSON.stringify(list.slice(0, 8))); } catch(e) {}
+    renderRecentBuys();
+  }
+  renderRecentBuys();
 
   /* header scroll state */
   var header = document.getElementById("siteHeader");
@@ -1132,6 +1228,11 @@
   var payModal = document.getElementById("payModal");
   var payNickInput = document.getElementById("payNick");
   var payState = {item:null, method:"sbp", term:"90", orderId:null, pollTimer:null, busy:false};
+  var NICK_KEY = "mineserver_mc_nick";
+  var PLAYERS_FALLBACK = ["Dematrix21", "Вуьфекш21"];
+  var nickCheckTimer = null;
+  var nickCheckSeq = 0;
+  var nickCheckCache = {};
 
   function payEl(id){ return document.getElementById(id); }
   function showErr(id, text){ var el = payEl(id); if (el) { if (text) el.textContent = text; el.hidden = false; } }
@@ -1159,7 +1260,115 @@
     if (payNickInput) payNickInput.setAttribute("aria-invalid", ok ? "false" : "true");
     var err = payEl("payNickErr");
     if (err) err.hidden = ok;
+    if (ok) saveNick(val);
     return ok;
+  }
+  function getSavedNick(){
+    try { return localStorage.getItem(NICK_KEY) || ""; } catch(e) { return ""; }
+  }
+  function saveNick(nick){
+    try {
+      if (nick && NICK_RE.test(nick)) localStorage.setItem(NICK_KEY, nick);
+      else if (!nick) localStorage.removeItem(NICK_KEY);
+    } catch(e) {}
+  }
+  function extractNickFromText(text){
+    var s = String(text || "").trim();
+    if (!s) return "";
+    if (NICK_RE.test(s)) return s;
+    var parts = s.split(/[^A-Za-z0-9_]+/);
+    for (var i = 0; i < parts.length; i++) {
+      if (NICK_RE.test(parts[i])) return parts[i];
+    }
+    return "";
+  }
+  function setNickStatus(kind, text){
+    var el = payEl("payNickStatus");
+    if (!el) return;
+    if (!text) { el.hidden = true; el.textContent = ""; el.className = "pay-hint"; return; }
+    el.hidden = false;
+    el.className = "pay-hint " + kind;
+    el.textContent = text;
+  }
+  function fetchWithTimeout(url, ms){
+    var ctrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
+    var opts = {cache:"no-store"};
+    if (ctrl) opts.signal = ctrl.signal;
+    var timer = ctrl ? setTimeout(function(){ try { ctrl.abort(); } catch(e) {} }, ms) : null;
+    var req = fetch(url, opts);
+    var timeout = new Promise(function(_, reject){
+      if (!ctrl) setTimeout(function(){ reject(new Error("timeout")); }, ms);
+    });
+    return Promise.race([req, timeout]).then(function(r){
+      if (timer) clearTimeout(timer);
+      return r;
+    }, function(err){
+      if (timer) clearTimeout(timer);
+      throw err;
+    });
+  }
+  function renderNickCheck(nick, info){
+    var parts = [];
+    var cls = "warn";
+    if (info.account === true) parts.push("✓ Аккаунт Minecraft найден");
+    else if (info.account === false) parts.push("⚠ Аккаунт Minecraft не найден");
+    if (info.played) parts.push("✓ Игрок играл на MineServer");
+    else parts.push("⚠ На MineServer этот ник ещё не играл");
+    if (info.played && info.account !== false) cls = "ok";
+    if (info.account === false && !info.played) cls = "bad";
+    setNickStatus(cls, parts.join(" · "));
+  }
+  function checkNickInfo(nick){
+    var seq = ++nickCheckSeq;
+    var key = nick.toLowerCase();
+    var cached = nickCheckCache[key];
+    if (cached && Date.now() - cached.ts < 120000) { renderNickCheck(nick, cached); return; }
+    setNickStatus("loading", "Проверяем игрока…");
+    var accountReq = fetchWithTimeout("https://playerdb.co/api/player/minecraft/" + encodeURIComponent(nick), 4000)
+      .then(function(r){
+        if (r.status === 204 || r.status === 404) return {exists:false};
+        return r.json().then(function(j){
+          return {exists: !!(j && j.success && j.data && j.data.player && j.data.player.username)};
+        });
+      })
+      .catch(function(){ return {exists:null}; });
+    var playersReq = fetchWithTimeout("players.json", 4000)
+      .then(function(r){ if (!r.ok) throw new Error("players"); return r.json(); })
+      .then(function(j){
+        var arr = j && Array.isArray(j.players) ? j.players : [];
+        return arr.map(function(p){ return String(p && p.name || p || "").toLowerCase(); });
+      })
+      .catch(function(){ return PLAYERS_FALLBACK.map(function(n){ return n.toLowerCase(); }); });
+    Promise.all([accountReq, playersReq]).then(function(res){
+      if (seq !== nickCheckSeq) return;
+      var acc = res[0] || {exists:null};
+      var list = res[1] || [];
+      var info = {account: acc.exists, played: list.indexOf(key) !== -1, ts: Date.now()};
+      nickCheckCache[key] = info;
+      renderNickCheck(nick, info);
+    });
+  }
+  function scheduleNickCheck(immediate){
+    var val = payNickInput ? payNickInput.value.trim() : "";
+    if (!NICK_RE.test(val)) { ++nickCheckSeq; setNickStatus("", ""); return; }
+    saveNick(val);
+    clearTimeout(nickCheckTimer);
+    if (immediate) checkNickInfo(val);
+    else nickCheckTimer = setTimeout(function(){ checkNickInfo(val); }, 450);
+  }
+  function applyNickPaste(text){
+    var nick = extractNickFromText(text);
+    if (!nick) { showToast("Не удалось распознать ник — нужна латиница, цифры или «_», 3–16 символов"); return false; }
+    if (payNickInput) {
+      payNickInput.value = nick;
+      payNickInput.setAttribute("aria-invalid", "false");
+    }
+    hideErr("payNickErr");
+    saveNick(nick);
+    var pasteInput = payEl("payNickPaste");
+    if (pasteInput) pasteInput.value = "";
+    scheduleNickCheck(true);
+    return true;
   }
 
   function payMethodInfo(m){
@@ -1214,8 +1423,16 @@
     if (nm) nm.textContent = item.name;
     if (pr) pr.textContent = payFmt(payPriceRaw(item, payState.term)) + " ₽";
     payApplyTerms();
-    if (payNickInput) { payNickInput.value = ""; payNickInput.removeAttribute("aria-invalid"); }
+    if (payNickInput) {
+      payNickInput.value = getSavedNick();
+      payNickInput.removeAttribute("aria-invalid");
+    }
+    var pasteInputOpen = payEl("payNickPaste");
+    if (pasteInputOpen) pasteInputOpen.value = "";
     hideErr("payNickErr"); hideErr("payMethodErr"); hideErr("payError"); hideErr("payQrError");
+    ++nickCheckSeq;
+    setNickStatus("", "");
+    if (payNickInput && NICK_RE.test(payNickInput.value.trim())) scheduleNickCheck(true);
     payApplyMethods();
     payShowStep("form");
     payModal.hidden = false;
@@ -1239,6 +1456,9 @@
   function onPaySubmit(){
     hideErr("payError");
     if (!payValidateNick()) { if (payNickInput) payNickInput.focus(); return; }
+    var nickNow = payNickInput ? payNickInput.value.trim() : "";
+    saveNick(nickNow);
+    scheduleNickCheck(true);
     var info = payMethodInfo(payState.method);
     var t = payEl("payQrTitle");
     if (t) t.textContent = info.title;
@@ -1289,6 +1509,8 @@
       }
       if (!j || !j.order || !j.order.id) throw new Error("bad response");
       payState.orderId = j.order.id;
+      saveNick(nick);
+      addRecentBuy(nick, item.name + (payIsPrivilege(item) ? " · " + payTermLabel(payState.term) : ""));
       var oid = payEl("payOrderId");
       if (oid) oid.textContent = j.order.id;
       setPayStatus("created");
@@ -1370,7 +1592,44 @@
       if (pr) pr.textContent = payFmt(payPriceRaw(payState.item, payState.term)) + " ₽";
     });
   });
-  if (payNickInput) payNickInput.addEventListener("input", function(){ if (payNickInput.getAttribute("aria-invalid") === "true") payValidateNick(); });
+  if (payNickInput) {
+    payNickInput.addEventListener("input", function(){
+      if (payNickInput.getAttribute("aria-invalid") === "true") payValidateNick();
+      var v = payNickInput.value.trim();
+      if (NICK_RE.test(v)) saveNick(v);
+      scheduleNickCheck(false);
+    });
+    payNickInput.addEventListener("blur", function(){
+      payValidateNick();
+      scheduleNickCheck(true);
+    });
+  }
+  var payNickPaste = payEl("payNickPaste");
+  if (payNickPaste) {
+    payNickPaste.addEventListener("paste", function(e){
+      var txt = "";
+      if (e.clipboardData && e.clipboardData.getData) txt = e.clipboardData.getData("text");
+      if (txt) { e.preventDefault(); applyNickPaste(txt); }
+    });
+    payNickPaste.addEventListener("keydown", function(e){
+      if (e.key === "Enter") { e.preventDefault(); applyNickPaste(payNickPaste.value); }
+    });
+    payNickPaste.addEventListener("change", function(){
+      if (payNickPaste.value.trim()) applyNickPaste(payNickPaste.value);
+    });
+  }
+  var payPasteBtn = payEl("payPasteBtn");
+  if (payPasteBtn) payPasteBtn.addEventListener("click", function(){
+    if (navigator.clipboard && navigator.clipboard.readText) {
+      navigator.clipboard.readText().then(function(t){
+        if (!applyNickPaste(t)) showToast("В буфере нет подходящего ника");
+      }).catch(function(){
+        showToast("Не удалось прочитать буфер. Вставьте ник в поле «Вставить ник» и нажмите Enter.");
+      });
+    } else {
+      showToast("Вставьте ник в поле «Вставить ник» и нажмите Enter.");
+    }
+  });
   if (payModal) payModal.addEventListener("click", function(e){ if (e.target === payModal) closePayModal(); });
   document.addEventListener("keydown", function(e){ if (e.key === "Escape" && payModal && !payModal.hidden) closePayModal(); });
 })();
