@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#070a15">
 <title>MineServer — Minecraft-сервер: выживание, Java и Bedrock</title>
-<meta name="description" content="MineServer — Minecraft-сервер: выживание, Java и Bedrock, 1000 слотов. IP: 178.44.181.52, версия 1.21.11.">
+<meta name="description" content="MineServer — Minecraft-сервер: выживание, Java и Bedrock, 100 слотов. IP: 178.44.181.52, версия 1.21.11.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <style>
   :root{
@@ -367,6 +367,23 @@
   .pay-steps li.on::before{background:var(--red-2);border-color:var(--red-2);box-shadow:0 0 0 4px rgba(255,61,61,.18)}
   .pay-status{margin:12px 0 0;font-size:15px;line-height:1.45;color:#fff}
   .pay-status.is-cancel{color:#ff9a9a}
+  .pay-summary{margin:14px 0 0;border:1px solid var(--line);border-radius:14px;background:var(--panel-2);padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+  .pay-summary-row{display:flex;align-items:baseline;justify-content:space-between;gap:14px;font-size:13.5px;color:var(--muted)}
+  .pay-summary-row[hidden]{display:none}
+  .pay-summary-row b{color:#fff;font-weight:700;text-align:right;word-break:break-word}
+  .pay-summary-row.total{margin-top:2px;padding-top:10px;border-top:1px solid var(--line);font-size:14px}
+  .pay-summary-row.total b{color:var(--gold);font-size:20px;font-weight:900;white-space:nowrap}
+  .pay-copy-line{display:inline-flex;align-items:center;gap:6px;margin-top:10px;background:none;border:0;color:var(--muted);font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;padding:4px 0}
+  .pay-copy-line:hover{color:#fff}
+  .pay-confirm{display:flex;align-items:flex-start;gap:10px;margin:14px 0 0;font-size:13.5px;line-height:1.35;color:#e6e9f5;cursor:pointer;user-select:none}
+  .pay-confirm input{width:18px;height:18px;margin:1px 0 0;accent-color:var(--red-2);flex:0 0 auto}
+  .pay-order-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 4px}
+  .pay-order-row span{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .pay-order-row b{color:var(--gold);margin-left:4px}
+  .pay-link-btn{background:none;border:0;color:var(--red-2);font:inherit;font-size:12.5px;font-weight:800;cursor:pointer;padding:4px 0;white-space:nowrap}
+  .pay-link-btn:hover{text-decoration:underline}
+  .pay-submit.secondary{background:rgba(255,255,255,.08);box-shadow:none;border:1px solid var(--line)}
+  .pay-submit.secondary:hover{background:rgba(255,255,255,.14)}
 
   /* contacts */
   .contacts-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
@@ -650,7 +667,7 @@
               <span class="stat-ico ico-gold" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="#3b2500"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c0-3 2.5-4.8 5.5-4.8s5.5 1.8 5.5 4.8z"/><circle cx="17" cy="9" r="2.4" opacity=".85"/><path d="M14.8 14.6c2.6.1 4.7 1.7 4.7 4.4h-4.1" opacity=".85"/></svg>
               </span>
-              <span class="stat-txt"><b>1000</b><small>слотов</small></span>
+              <span class="stat-txt"><b>100</b><small>слотов</small></span>
             </div>
             <div class="stat">
               <span class="stat-ico ico-green" aria-hidden="true">
@@ -955,13 +972,28 @@
         <img id="payQrImg" src="assets/sbp-qr.png" alt="QR-код для оплаты" width="260" height="260">
       </div>
       <p class="pay-qr-note" id="payQrNote"></p>
+      <div class="pay-summary" id="paySummary" aria-label="Детали заказа">
+        <div class="pay-summary-row"><span>Товар</span><b id="paySumItem">—</b></div>
+        <div class="pay-summary-row" id="paySumTermRow"><span>Срок</span><b id="paySumTerm">—</b></div>
+        <div class="pay-summary-row"><span>Ник</span><b id="paySumNick">—</b></div>
+        <div class="pay-summary-row"><span>Способ оплаты</span><b id="paySumMethod">—</b></div>
+        <div class="pay-summary-row total"><span>К оплате</span><b id="paySumTotal">—</b></div>
+      </div>
+      <button type="button" class="pay-copy-line" id="payCopySum">Скопировать сумму</button>
+      <label class="pay-confirm" for="payConfirm">
+        <input type="checkbox" id="payConfirm">
+        <span>Я перевёл(а) точную сумму — можно отправлять заявку администратору.</span>
+      </label>
       <p class="pay-err" id="payQrError" role="alert" hidden></p>
-      <button type="button" class="pay-submit" id="payPaidBtn">Я оплатил — отправить заявку</button>
+      <button type="button" class="pay-submit" id="payPaidBtn" disabled>Я оплатил — отправить заявку</button>
       <button type="button" class="pay-back" id="payBackBtn">← Изменить способ оплаты</button>
     </div>
 
     <div class="pay-step" id="payStepStatus" hidden>
-      <p class="pay-kicker">Заявка <b id="payOrderId"></b></p>
+      <div class="pay-order-row">
+        <span>Заявка <b id="payOrderId"></b></span>
+        <button type="button" class="pay-link-btn" id="payCopyOrder">Скопировать номер</button>
+      </div>
       <p class="pay-status" id="payStatusText"></p>
       <ol class="pay-steps">
         <li class="on" id="psCreated">Заявка создана</li>
@@ -969,7 +1001,8 @@
         <li id="psWork">Выдача привилегии</li>
         <li id="psDone">Готово — выдано на сервере</li>
       </ol>
-      <p class="pay-note">Окно можно закрыть — администратор проверит перевод и выдаст товар или привилегию. Статус заявки можно уточнить в поддержке.</p>
+      <p class="pay-note">Окно можно закрыть — администратор проверит перевод и выдаст товар или привилегию. Номер заявки сохраните, чтобы быстрее уточнить статус.</p>
+      <button type="button" class="pay-submit secondary" id="payCheckStatus">Проверить статус</button>
       <button type="button" class="pay-submit" id="payDoneBtn">Понятно</button>
     </div>
   </div>
@@ -1182,17 +1215,17 @@
   /* shop catalog */
   /* price — цена «Навсегда»; p30 и p90 — цены за 30 и 90 дней (для привилегий) */
   var SHOP_ITEMS = [
-    {cat:"privilege", name:"OVERLORD", price:"3 999", p30:"1 600", p90:"3 199", img:"assets/shop-overlord.jpg"},
-    {cat:"privilege", name:"DRAGON", price:"2 999", p30:"1 200", p90:"2 399", img:"assets/shop-dragon.jpg"},
-    {cat:"privilege", name:"MAGISTER", price:"2 199", p30:"880", p90:"1 759", img:"assets/shop-magister.jpg"},
-    {cat:"privilege", name:"Герцог", price:"1 699", p30:"680", p90:"1 359", img:"assets/shop-gercog.jpg"},
-    {cat:"privilege", name:"Князь", price:"899", p30:"360", p90:"719", img:"assets/shop-knyaz.jpg"},
-    {cat:"privilege", name:"Принц", price:"799", p30:"320", p90:"639", img:"assets/shop-prints.jpg"},
-    {cat:"privilege", name:"Титан", price:"699", p30:"280", p90:"559", img:"assets/shop-titan.jpg"},
-    {cat:"privilege", name:"Элита", price:"599", p30:"240", p90:"479", img:"assets/shop-elita.jpg"},
-    {cat:"privilege", name:"Глава", price:"499", p30:"200", p90:"399", img:"assets/shop-glava.jpg"},
-    {cat:"privilege", name:"Страж", price:"149", p30:"60", p90:"119", img:"assets/shop-strazh.jpg"},
-    {cat:"privilege", name:"Барон", price:"79", p30:"32", p90:"63", img:"assets/shop-baron.jpg"},
+    {cat:"privilege", name:"OVERLORD", price:"2 799", p30:"1 199", p90:"2 299", img:"../privilege-overlord.jpg", imgFallback:"assets/shop-overlord.jpg"},
+    {cat:"privilege", name:"DRAGON", price:"2 099", p30:"849", p90:"1 699", img:"../privilege-dragon.jpg", imgFallback:"assets/shop-dragon.jpg"},
+    {cat:"privilege", name:"MAGISTER", price:"1 549", p30:"649", p90:"1 249", img:"../privilege-magister.jpg", imgFallback:"assets/shop-magister.jpg"},
+    {cat:"privilege", name:"Герцог", price:"1 199", p30:"499", p90:"979", img:"assets/shop-gercog.jpg"},
+    {cat:"privilege", name:"Князь", price:"649", p30:"259", p90:"519", img:"assets/shop-knyaz.jpg"},
+    {cat:"privilege", name:"Принц", price:"559", p30:"229", p90:"459", img:"assets/shop-prints.jpg"},
+    {cat:"privilege", name:"Титан", price:"489", p30:"199", p90:"399", img:"assets/shop-titan.jpg"},
+    {cat:"privilege", name:"Элита", price:"419", p30:"169", p90:"339", img:"assets/shop-elita.jpg"},
+    {cat:"privilege", name:"Глава", price:"349", p30:"139", p90:"279", img:"assets/shop-glava.jpg"},
+    {cat:"privilege", name:"Страж", price:"109", p30:"39", p90:"89", img:"assets/shop-strazh.jpg"},
+    {cat:"privilege", name:"Барон", price:"59", p30:"25", p90:"49", img:"assets/shop-baron.jpg"},
     {cat:"currency", name:"Токены", price:"1", img:"assets/shop-tokens.jpg"},
     {cat:"currency", name:"Энергия", price:"49", img:"assets/shop-energy.jpg"},
     {cat:"currency", name:"ДемКоины", price:"1", img:"assets/shop-demcoins.svg", kind:"demcoins"},
@@ -1215,8 +1248,9 @@
   }
   function shopCardHtml(it){
     var buyPrice = it.kind === "demcoins" ? "от 1 ₽" : ((it.kind === "case" ? it.price : (it.p30 || it.price)) + " ₽");
+    var fallbackAttr = it.imgFallback ? ' onerror="this.onerror=null;this.src=\'' + it.imgFallback + '\'"' : '';
     return '<article class="prod">'
-      + '<div class="prod-img"><img src="' + it.img + '" alt="' + it.name + '" width="800" height="800"></div>'
+      + '<div class="prod-img"><img src="' + it.img + '" alt="' + it.name + '" width="800" height="800"' + fallbackAttr + '></div>'
       + '<h3 class="prod-name">' + it.name + '</h3>'
       + '<button class="prod-buy" type="button" data-buy="' + it.name + '">Купить ' + buyPrice + ' <span aria-hidden="true">↗</span></button>'
       + '</article>';
@@ -1263,9 +1297,17 @@
   var PAY_API = "https://dematrixshop.onrender.com";
   var payModal = document.getElementById("payModal");
   var payNickInput = document.getElementById("payNick");
-  var payState = {item:null, method:"sbp", term:"90", coins:1499, orderId:null, pollTimer:null, busy:false};
+  var payState = {item:null, method:"sbp", term:"90", coins:1499, orderId:null, pollTimer:null, pollNow:null, busy:false};
   var NICK_KEY = "mineserver_mc_nick";
+  var PAY_METHOD_KEY = "mineserver_pay_method";
   var PLAYERS_FALLBACK = ["Dematrix21", "Вуьфекш21"];
+  function paySavedMethod(){
+    try { var m = localStorage.getItem(PAY_METHOD_KEY); return (m === "tbank" || m === "sbp") ? m : "sbp"; }
+    catch(e) { return "sbp"; }
+  }
+  function payRememberMethod(m){
+    try { if (m === "tbank" || m === "sbp") localStorage.setItem(PAY_METHOD_KEY, m); } catch(e) {}
+  }
   var nickCheckTimer = null;
   var nickCheckSeq = 0;
   var nickCheckCache = {};
@@ -1273,6 +1315,11 @@
   function payEl(id){ return document.getElementById(id); }
   function showErr(id, text){ var el = payEl(id); if (el) { if (text) el.textContent = text; el.hidden = false; } }
   function hideErr(id){ var el = payEl(id); if (el) el.hidden = true; }
+  function payPaidToggle(){
+    var btn = payEl("payPaidBtn"), chk = payEl("payConfirm");
+    if (!btn) return;
+    btn.disabled = !!payState.busy || !(chk && chk.checked);
+  }
 
   function payShowStep(name){
     var steps = {form: payEl("payStepForm"), qr: payEl("payStepQr"), status: payEl("payStepStatus")};
@@ -1497,8 +1544,15 @@
     payState.coins = payIsDemCoins(item) ? 1499 : 0;
     payState.orderId = null;
     payState.busy = false;
+    payState.method = paySavedMethod();
+    var confirmOpen = payEl("payConfirm"); if (confirmOpen) confirmOpen.checked = false;
+    var paidOpen = payEl("payPaidBtn"); if (paidOpen) paidOpen.textContent = "Я оплатил — отправить заявку";
+    payPaidToggle();
     var img = payEl("payProdImg"), nm = payEl("payProdName"), pr = payEl("payProdPrice");
-    if (img) { img.src = item.img; img.alt = item.name; }
+    if (img) {
+      img.onerror = function(){ img.onerror = null; if (item.imgFallback) img.src = item.imgFallback; };
+      img.src = item.img; img.alt = item.name;
+    }
     if (nm) nm.textContent = item.name;
     if (pr) pr.textContent = payFmt(payIsDemCoins(item) ? payState.coins : payPriceRaw(item, payState.term)) + " ₽";
     payApplyTerms();
@@ -1524,6 +1578,7 @@
 
   function stopPayWatch(){
     if (payState.pollTimer) { clearInterval(payState.pollTimer); payState.pollTimer = null; }
+    payState.pollNow = null;
   }
 
   function closePayModal(){
@@ -1547,12 +1602,27 @@
     var info = payMethodInfo(payState.method);
     var t = payEl("payQrTitle");
     if (t) t.textContent = info.title;
+    var total = payOrderSum();
     var sum = payEl("payQrSum");
-    if (sum) sum.textContent = payState.item ? (payFmt(payOrderSum()) + " ₽") : "";
+    if (sum) sum.textContent = payState.item ? (payFmt(total) + " ₽") : "";
     var q = payEl("payQrImg");
     if (q) { q.src = info.img; q.alt = info.title; }
     var n = payEl("payQrNote");
     if (n) n.textContent = info.note;
+    var sumItem = payEl("paySumItem"), sumNick = payEl("paySumNick"), sumMethod = payEl("paySumMethod"), sumTotal = payEl("paySumTotal");
+    if (sumItem) sumItem.textContent = payState.item ? payState.item.name : "—";
+    if (sumNick) sumNick.textContent = nickNow || "—";
+    if (sumMethod) sumMethod.textContent = payState.method === "tbank" ? "Т-Банк" : "СБП";
+    if (sumTotal) sumTotal.textContent = payFmt(total) + " ₽";
+    var termRow = payEl("paySumTermRow"), termVal = payEl("paySumTerm");
+    if (termRow) termRow.hidden = !payIsPrivilege(payState.item);
+    if (termVal) termVal.textContent = payIsPrivilege(payState.item) ? payTermLabel(payState.term) : "—";
+    var confirmEl = payEl("payConfirm");
+    if (confirmEl) confirmEl.checked = false;
+    payState.busy = false;
+    payPaidToggle();
+    var paidReset = payEl("payPaidBtn");
+    if (paidReset) paidReset.textContent = "Я оплатил — отправить заявку";
     hideErr("payQrError");
     payShowStep("qr");
   }
@@ -1567,6 +1637,11 @@
 
   function onPayPaid(){
     if (payState.busy || !payState.item) return;
+    var chk = payEl("payConfirm");
+    if (!chk || !chk.checked) {
+      showErr("payQrError", "Подтвердите, что перевод выполнен на точную сумму.");
+      return;
+    }
     payState.busy = true;
     var btn = payEl("payPaidBtn");
     if (btn) { btn.disabled = true; btn.textContent = "Отправляем заявку…"; }
@@ -1602,7 +1677,8 @@
     }).then(function(r){ return r.json(); }).then(function(j){
       if (j && j.error === "pay_method_blocked") {
         payState.busy = false;
-        if (btn) { btn.disabled = false; btn.textContent = "Я оплатил — отправить заявку"; }
+        if (btn) btn.textContent = "Я оплатил — отправить заявку";
+        payPaidToggle();
         showErr("payQrError", "Этот способ оплаты временно недоступен. Выберите другой способ.");
         return;
       }
@@ -1665,7 +1741,9 @@
         })
         .catch(function(){ busy = false; });
     }
+    payState.pollNow = tick;
     payState.pollTimer = setInterval(tick, 5000);
+    tick();
   }
 
   var payCloseBtn = payEl("payClose");
@@ -1679,9 +1757,28 @@
   var payBackBtn = payEl("payBackBtn");
   if (payBackBtn) payBackBtn.addEventListener("click", function(){ hideErr("payQrError"); payShowStep("form"); });
   var payMethodSb = payEl("payMethodSbp");
-  if (payMethodSb) payMethodSb.addEventListener("click", function(){ payState.method = "sbp"; payApplyMethods(); });
+  if (payMethodSb) payMethodSb.addEventListener("click", function(){ payState.method = "sbp"; payRememberMethod("sbp"); payApplyMethods(); });
   var payMethodTb = payEl("payMethodTbank");
-  if (payMethodTb) payMethodTb.addEventListener("click", function(){ payState.method = "tbank"; payApplyMethods(); });
+  if (payMethodTb) payMethodTb.addEventListener("click", function(){ payState.method = "tbank"; payRememberMethod("tbank"); payApplyMethods(); });
+  var payConfirmEl = payEl("payConfirm");
+  if (payConfirmEl) payConfirmEl.addEventListener("change", payPaidToggle);
+  var payCopySumBtn = payEl("payCopySum");
+  if (payCopySumBtn) payCopySumBtn.addEventListener("click", function(){
+    var amountText = payFmt(payOrderSum()) + " ₽";
+    copyText(amountText, "Сумма скопирована: " + amountText);
+  });
+  var payCopyOrderBtn = payEl("payCopyOrder");
+  if (payCopyOrderBtn) payCopyOrderBtn.addEventListener("click", function(){
+    var oid = payState.orderId || (payEl("payOrderId") ? payEl("payOrderId").textContent : "");
+    if (oid) copyText(oid, "Номер заявки скопирован: " + oid);
+  });
+  var payCheckStatusBtn = payEl("payCheckStatus");
+  if (payCheckStatusBtn) payCheckStatusBtn.addEventListener("click", function(){
+    if (!payState.orderId) return;
+    if (!payState.pollNow) startPayWatch();
+    if (payState.pollNow) payState.pollNow();
+    showToast("Проверяем статус заявки…");
+  });
   var payTermBtns = payModal ? payModal.querySelectorAll(".pay-term") : [];
   Array.prototype.forEach.call(payTermBtns, function(b){
     b.addEventListener("click", function(){
@@ -1762,7 +1859,7 @@
       .then(function(d){
         var online = !!(d && d.online);
         var players = online && d.players && typeof d.players.online === 'number' ? d.players.online : 0;
-        var max = online && d.players && typeof d.players.max === 'number' && d.players.max > 0 ? d.players.max : 1000;
+        var max = online && d.players && typeof d.players.max === 'number' && d.players.max > 0 ? d.players.max : 100;
         setText('monOnline', online ? players : '0');
         setText('monOnlineRow', online ? players : '0');
         setText('monMaxRow', '/ ' + max);
