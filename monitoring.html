@@ -323,7 +323,7 @@
         <div class="hero-chips">
           <span class="hero-chip"><i class="chip-dot"></i> MineServer</span>
           <span class="hero-chip">Java + Bedrock</span>
-          <span class="hero-chip">1000 слотов</span>
+          <span class="hero-chip">100 слотов</span>
           <span class="hero-chip">IP 178.44.181.52</span>
         </div>
       </div>
@@ -442,10 +442,10 @@
             <span class="mon-dot" id="monDot"></span>
           </div>
           <div class="server-name">Выживание <span>•</span> Анархия</div>
-          <div class="server-meta" id="monSrvMeta">178.44.181.52:25565 • Java 1.21.11 • Bedrock • 1000 слотов</div>
+          <div class="server-meta" id="monSrvMeta">178.44.181.52:25565 • Java 1.21.11 • Bedrock • 100 слотов</div>
 
           <div class="server-online">
-            <div class="server-online-num"><b id="monOnlineRow">—</b><span id="monMaxRow">/ 1000</span></div>
+            <div class="server-online-num"><b id="monOnlineRow">—</b><span id="monMaxRow">/ 100</span></div>
             <span class="server-online-label">онлайн / слоты</span>
           </div>
           <div class="server-bar"><span id="monBarFill" style="width:0%"></span></div>
@@ -564,7 +564,7 @@
       source: 'mcsrvstat.us',
       online: online,
       players: online && typeof pl.online === 'number' ? Math.max(0, Math.round(pl.online)) : 0,
-      max: typeof pl.max === 'number' && pl.max > 0 ? Math.round(pl.max) : 1000,
+      max: typeof pl.max === 'number' && pl.max > 0 ? Math.round(pl.max) : 100,
       version: typeof d.version === 'string' ? d.version : '',
       software: typeof d.software === 'string' ? d.software : '',
       cached: cached,
@@ -583,7 +583,7 @@
       source: 'mcstatus.io',
       online: online,
       players: online && typeof pl.online === 'number' ? Math.max(0, Math.round(pl.online)) : 0,
-      max: typeof pl.max === 'number' && pl.max > 0 ? Math.round(pl.max) : 1000,
+      max: typeof pl.max === 'number' && pl.max > 0 ? Math.round(pl.max) : 100,
       version: ver,
       software: '',
       cached: false,
@@ -600,7 +600,7 @@
       source: 'minetools.eu',
       online: true,
       players: Math.max(0, Math.round(d.players.online)),
-      max: typeof d.players.max === 'number' && d.players.max > 0 ? Math.round(d.players.max) : 1000,
+      max: typeof d.players.max === 'number' && d.players.max > 0 ? Math.round(d.players.max) : 100,
       version: ver,
       software: '',
       cached: false,
@@ -710,7 +710,7 @@
       var barErr = el('monBarFill'); if (barErr) barErr.style.width = '0%';
       setText('monOnline', '—');
       setText('monOnlineRow', '—');
-      setText('monMaxRow', '/ 1000');
+      setText('monMaxRow', '/ 100');
       if (upd) upd.textContent = 'ошибка проверки • ' + fmtTime(runAt, true);
       if (srcEl) srcEl.textContent = 'Не удалось проверить сервер: источники недоступны или вернули ошибку' +
         (failed.length ? ' (' + failed.join(', ') + ')' : '') + '. Данные не обновлены.';
@@ -726,7 +726,7 @@
     });
     var chosen = pool[0] || valid[0];
     var players = anyOnline ? Math.max(0, chosen.players) : 0;
-    var max = chosen.max || 1000;
+    var max = chosen.max || 100;
     var metaSrc = valid.filter(function(v){ return v.source === 'mcsrvstat.us' && v.version; })[0] || chosen;
     var version = metaSrc.version || chosen.version || '';
     var software = metaSrc.software || chosen.software || '';
