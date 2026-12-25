@@ -588,6 +588,197 @@
   .pay-coins-quick button{background:#151d36;border:1px solid var(--line);color:#dfe3f2;border-radius:99px;padding:6px 11px;font:inherit;font-size:12px;font-weight:800;cursor:pointer}
   .pay-coins-quick button:hover{border-color:rgba(255,255,255,.42);background:#1b2545}
   .pay-coins-summary{margin:9px 0 0;color:#cfd6ea;font-size:12.5px;line-height:1.45;font-weight:600}
+  .sub-section{display:none!important}
+  .cat-btn[data-cat="subscription"],.cat-btn[data-cat="service"]{display:none!important}
+  .recent-strip{display:none!important}
+
+  /* ---------- new wide checkout ---------- */
+  .pay-dialog{max-width:960px;padding:0;overflow:hidden;background:#0b0f1d;border-radius:24px}
+  .pay-layout{display:grid;grid-template-columns:350px minmax(0,1fr);min-height:620px}
+  .pay-side{position:relative;padding:26px 24px 22px;display:flex;flex-direction:column;gap:18px;background:radial-gradient(circle at 50% 8%,rgba(126,72,255,.28),transparent 46%),linear-gradient(165deg,#15132d 0%,#0c1022 58%,#080b17 100%);border-right:1px solid var(--line);overflow:hidden}
+  .pay-side::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 100%,rgba(226,43,43,.16),transparent 38%);pointer-events:none}
+  .pay-side>*{position:relative;z-index:1}
+  .pay-side .pay-kicker{margin:0}
+  .pay-side-visual{position:relative;border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.12);background:linear-gradient(160deg,#221a44,#11132a);min-height:236px;display:grid;place-items:center;padding:10px}
+  .pay-side-visual img{display:block;width:100%;height:234px;object-fit:cover;border-radius:12px;animation:floatY 5.5s ease-in-out infinite;filter:drop-shadow(0 18px 24px rgba(0,0,0,.45))}
+  .pay-prod-name{margin:0;font-size:clamp(26px,3.2vw,36px);line-height:1;font-weight:900;letter-spacing:.01em;text-transform:uppercase;color:#fff}
+  .pay-prod-price{margin-top:-10px;color:#b8c0da;font-size:14px;font-weight:700}
+  .pay-prod-price b{color:#fff;font-size:20px;font-weight:900}
+  .pay-features{padding-top:14px;border-top:1px solid var(--line);min-height:0}
+  .pay-features-title{margin:0 0 10px;font-size:10.5px;font-weight:900;letter-spacing:.15em;color:var(--muted);text-transform:uppercase}
+  .pay-features-list{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+  .pay-features-list li{display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:11px;border:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.035);font-size:12.5px;font-weight:600;color:#e4e8f5;line-height:1.25;transition:background .2s ease,transform .2s ease}
+  .pay-features-list li:hover{background:rgba(255,255,255,.07);transform:translateX(2px)}
+  .pay-features-list li[hidden]{display:none}
+  .pay-feat-ico{width:24px;height:24px;border-radius:7px;display:grid;place-items:center;flex:0 0 auto;background:linear-gradient(145deg,#6e42e8,#d43a5f);color:#fff;font-size:12px;font-weight:900}
+  .pay-features-list li:nth-child(2n) .pay-feat-ico{background:linear-gradient(145deg,#d53246,#f0913a)}
+  .pay-features-list li:nth-child(3n) .pay-feat-ico{background:linear-gradient(145deg,#1b8d68,#54c8a2);color:#062018}
+  .pay-features-more{margin-top:10px;width:100%;padding:10px 12px;border-radius:11px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:#fff;font:inherit;font-size:12.5px;font-weight:800;cursor:pointer;transition:background .2s ease,border-color .2s ease}
+  .pay-features-more:hover{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.28)}
+  .pay-main{position:relative;padding:26px 28px 24px;min-width:0}
+  .pay-close{position:absolute;top:16px;right:18px;z-index:8;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.14);border-radius:12px;width:36px;height:36px;transition:transform .2s ease,background .2s ease}
+  .pay-close:hover{transform:rotate(90deg);background:rgba(255,255,255,.18)}
+  .pay-steps-indicator{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 30px 20px 0;color:var(--muted)}
+  .pay-step-tab{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:9.5px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;opacity:.42;transition:opacity .3s ease,color .3s ease,transform .3s ease}
+  .pay-step-tab svg{width:26px;height:26px}
+  .pay-step-tab.active{opacity:1;color:#fff;transform:translateY(-1px)}
+  .pay-step-tab.active svg{color:var(--red-2)}
+  .pay-step-tab.done{opacity:.8;color:#6ee7a8}
+  .pay-steps-line{width:72px;height:1px;background:var(--line)}
+  .pay-main .pay-label{margin-top:12px}
+  .pay-main .pay-input{transition:border-color .2s ease,box-shadow .2s ease,background .2s ease}
+  .pay-main .pay-input:focus{border-color:rgba(255,61,61,.6);box-shadow:0 0 0 3px rgba(255,61,61,.12);background:#0b1224}
+  .pay-nick-row{position:relative}
+  .pay-nick-row .pay-input{padding-right:42px}
+  .pay-nick-ok{position:absolute;right:13px;top:50%;transform:translateY(-50%);color:#55e39a;font-size:17px;font-weight:900;opacity:0;transition:opacity .2s ease}
+  .pay-nick-ok.show{opacity:1}
+  .pay-terms-row .pay-term{transition:transform .2s ease,background .2s ease,border-color .2s ease,box-shadow .2s ease}
+  .pay-terms-row .pay-term:hover{transform:translateY(-2px)}
+  .pay-total-row{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:16px;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:linear-gradient(160deg,#10172d,#0b1020)}
+  .pay-total-mini{display:flex;flex-direction:column;gap:5px;min-width:0}
+  .pay-total-mini small{color:var(--muted);font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+  .pay-form-bonus{display:inline-flex;align-items:center;gap:6px;color:#cfc6ff;font-size:12px;font-weight:700}
+  .pay-form-bonus[hidden]{display:none}
+  .pay-form-bonus b{color:#fff}
+  .pay-total-mini strong,#payFormTotal{font-size:24px;font-weight:900;color:#fff;white-space:nowrap}
+  .pay-submit{display:inline-flex;align-items:center;justify-content:center;gap:8px;position:relative;overflow:hidden;transition:transform .2s ease,background .2s ease,box-shadow .2s ease}
+  .pay-submit:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(226,43,43,.38)}
+  .pay-back-top{display:inline-flex;align-items:center;gap:6px;background:none;border:0;color:#dfe3f2;font:inherit;font-size:13px;font-weight:800;cursor:pointer;padding:4px 0;margin:0 0 10px}
+  .pay-back-top:hover{color:#fff}
+  .pay-method-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 16px}
+  .pay-method-tabs .pay-method{flex-direction:column;justify-content:center;gap:7px;padding:14px 10px;text-align:center;border-radius:14px;background:linear-gradient(160deg,#11182d,#0b1021);transition:transform .2s ease,border-color .2s ease,background .2s ease,box-shadow .2s ease}
+  .pay-method-tabs .pay-method:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.25)}
+  .pay-method-tabs .pay-method img{width:38px;height:38px;border-radius:10px}
+  .pay-method-tabs .pay-method b{font-size:13px}
+  .pay-method-tabs .pay-method small{font-size:10.5px}
+  .pay-method-tabs .pay-method.selected{border-color:rgba(255,61,61,.8);background:linear-gradient(160deg,#381721,#171122);box-shadow:0 0 0 2px rgba(255,61,61,.18) inset,0 12px 24px rgba(226,43,43,.18)}
+  .pay-email-wrap{position:relative}
+  .pay-email-wrap .pay-input{padding-left:40px}
+  .pay-email-ico{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:#6ee7a8;display:grid;place-items:center}
+  .pay-order-card{margin:14px 0 0;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(160deg,#11182d,#0b1021)}
+  .pay-order-card-title{margin:0 0 10px;color:var(--muted);font-size:10.5px;font-weight:900;letter-spacing:.14em;text-transform:uppercase}
+  .pay-order-main{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;padding-bottom:10px;border-bottom:1px solid var(--line-2)}
+  .pay-order-main b{display:block;color:#fff;font-size:15px;font-weight:800}
+  .pay-order-main span{display:block;color:var(--muted);font-size:12px;margin-top:3px}
+  .pay-order-main>strong{color:#fff;font-size:15px;white-space:nowrap}
+  .pay-order-extra{display:flex;align-items:center;gap:7px;padding:9px 0;font-size:12.5px;color:#cfd6ea;font-weight:700}
+  .pay-order-extra[hidden]{display:none}
+  .pay-order-total{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-top:10px;margin-top:2px;border-top:1px solid var(--line-2)}
+  .pay-order-total span{color:var(--muted);font-size:13px;font-weight:700}
+  .pay-order-total b{color:#fff;font-size:26px;font-weight:900;white-space:nowrap}
+  .pay-agree{display:flex;align-items:flex-start;gap:10px;margin:14px 0 0;font-size:12px;line-height:1.4;color:#cdd4e8;cursor:pointer}
+  .pay-agree input{width:18px;height:18px;margin:1px 0 0;accent-color:var(--red-2);flex:0 0 auto}
+  .pay-agree a{color:#fff;text-decoration:underline;text-underline-offset:2px}
+  .pay-agree a:hover{color:#ffb3b3}
+  .pay-pay-btn{margin-top:14px}
+  #payStepQr .pay-back{margin-top:10px;color:#dfe3f2;font-weight:700}
+  #payStepQr .pay-qr-box img{max-height:250px}
+  #payStepQr .pay-summary{margin-top:14px}
+
+  /* ---------- wipes banner ---------- */
+  .wipe-section{padding:54px 0 0}
+  .wipe-banner{position:relative;display:grid;grid-template-columns:1.08fr .92fr .9fr;gap:18px;align-items:center;padding:24px 26px;border-radius:24px;border:1px solid rgba(255,255,255,.13);background:radial-gradient(ellipse at 45% 50%,rgba(122,72,255,.2),transparent 45%),linear-gradient(120deg,#0b1022 0%,#14122b 45%,#0a0e1d 100%);box-shadow:0 24px 60px rgba(0,0,0,.45);overflow:hidden;isolation:isolate}
+  .wipe-banner::before{content:"";position:absolute;inset:-2px;z-index:-1;background:linear-gradient(120deg,rgba(255,61,61,.55),rgba(120,80,255,.55),rgba(244,193,79,.5),rgba(255,61,61,.55));background-size:300% 300%;filter:blur(18px);opacity:.3;animation:borderFlow 10s ease infinite}
+  .wipe-banner::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.1) 1px,transparent 1px);background-size:26px 26px;opacity:.16;pointer-events:none;z-index:-1}
+  .wipe-copy{min-width:0}
+  .wipe-kicker{display:inline-flex;align-items:center;gap:7px;margin-bottom:8px;font-size:10.5px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;color:#ffb5b5}
+  .wipe-kicker::before{content:"";width:7px;height:7px;border-radius:50%;background:#ff4e4e;box-shadow:0 0 0 4px rgba(255,78,78,.16);animation:pulseDot 1.8s ease-in-out infinite}
+  .wipe-title{margin:0 0 8px;font-size:clamp(26px,3.2vw,42px);line-height:1;font-weight:900;letter-spacing:.01em;text-transform:uppercase;color:#fff}
+  .wipe-desc{margin:0 0 12px;color:#cbd2e7;font-size:13.5px;line-height:1.45;max-width:360px}
+  .wipe-version{display:inline-flex;align-items:center;gap:7px;padding:7px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.045);color:#e7dcff;font-size:11.5px;font-weight:800}
+  .wipe-art{display:flex;justify-content:center;align-items:center;min-width:0}
+  .wipe-art img{display:block;width:100%;max-width:360px;height:auto;border-radius:14px;filter:drop-shadow(0 14px 26px rgba(68,38,160,.45));animation:floatY 6.5s ease-in-out infinite}
+  .wipe-timer{min-width:0;padding:4px 0}
+  .wipe-timer-title{text-align:center;margin-bottom:10px;font-size:12.5px;font-weight:900;letter-spacing:.04em;color:#f4f1ff;text-transform:uppercase}
+  .wipe-count{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+  .wipe-unit{padding:10px 4px 8px;border-radius:12px;border:1px solid rgba(255,255,255,.13);background:linear-gradient(180deg,rgba(30,26,58,.92),rgba(15,13,32,.96));text-align:center;box-shadow:0 8px 18px rgba(0,0,0,.25)}
+  .wipe-unit b{display:block;font-size:clamp(22px,2.6vw,32px);line-height:1;font-weight:900;color:#fff;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+  .wipe-unit span{display:block;margin-top:5px;font-size:9.5px;font-weight:700;letter-spacing:.02em;color:#aeb7d1}
+  .wipe-date{margin-top:10px;text-align:center;color:#e7defc;font-size:13px;font-weight:800}
+  .wipe-banner.is-over .wipe-unit b{color:#f4c14f}
+  .wipe-banner.is-over .wipe-timer-title::before{content:"Вайп идёт · ";color:#f4c14f}
+
+  /* ---------- recent purchases (bottom section) ---------- */
+  .recent-section{padding-top:68px}
+  .recent-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+  .recent-card{display:flex;align-items:center;gap:12px;min-width:0;padding:14px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(160deg,#121a31,#0a0f1f);box-shadow:0 12px 28px rgba(0,0,0,.22);transition:transform .25s var(--ease),border-color .25s ease,box-shadow .25s ease}
+  .recent-card:hover{transform:translateY(-4px);border-color:rgba(255,61,61,.38);box-shadow:0 18px 34px rgba(0,0,0,.35)}
+  .recent-card-avatar{width:46px;height:46px;border-radius:13px;overflow:hidden;flex:0 0 auto;border:1px solid rgba(255,255,255,.13);background:linear-gradient(145deg,#2b3562,#171d39);display:grid;place-items:center}
+  .recent-card-avatar img{width:100%;height:100%;object-fit:cover;display:block}
+  .recent-card-body{min-width:0;flex:1}
+  .recent-card-nick{font-size:14px;font-weight:900;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .recent-card-item{margin-top:2px;font-size:12.5px;font-weight:600;color:#cdd5ea;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .recent-card-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:5px;font-size:10.5px;color:var(--muted)}
+  .recent-card-badge{display:inline-flex;align-items:center;gap:4px;color:#6ee7a8;font-weight:800;white-space:nowrap}
+  .recent-card-badge::before{content:"✓";font-size:10px}
+
+  /* ---------- site animations ---------- */
+  .hero-bg{animation:heroBg 26s ease-in-out infinite alternate}
+  .hero-chars img{animation:floatY 6s ease-in-out infinite}
+  .hero-title{animation:heroIn 1s var(--ease) both}
+  .hero-left .hero-cta{animation:heroIn .9s .15s var(--ease) both}
+  .hero-right{animation:heroIn .9s .1s var(--ease) both}
+  .shop-panel{animation:floatCard 7s ease-in-out infinite}
+  .promo{transition:transform .3s var(--ease),box-shadow .3s ease}
+  .promo:hover{transform:translateY(-5px);box-shadow:0 24px 44px rgba(0,0,0,.52)}
+  .btn-red{position:relative;overflow:hidden}
+  .btn-red::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:38%;background:linear-gradient(110deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-18deg);animation:btnSheen 5.5s ease-in-out infinite;pointer-events:none}
+  .prod{transition:transform .35s var(--ease)}
+  .prod:hover{transform:translateY(-6px)}
+  .prod-img{position:relative;transition:border-color .3s ease,box-shadow .3s ease}
+  .prod:hover .prod-img{border-color:rgba(255,61,61,.4);box-shadow:0 22px 44px rgba(0,0,0,.55),0 0 28px rgba(226,43,43,.13)}
+  .prod-buy{position:relative;overflow:hidden}
+  .prod-buy::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 20%,rgba(255,255,255,.22) 50%,transparent 80%);transform:translateX(-120%);transition:transform .55s ease}
+  .prod-buy:hover::after{transform:translateX(120%)}
+  .fact,.panel,.contact-card,.sub-benefit,.sub-card,.mon-stat,.mon-chart{transition:transform .3s var(--ease),border-color .3s ease,box-shadow .3s ease}
+  .fact:hover,.panel:hover,.contact-card:hover,.mon-stat:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.2);box-shadow:0 20px 40px rgba(0,0,0,.3)}
+  .reveal-ready .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s var(--ease),transform .7s var(--ease);transition-delay:var(--delay,0ms)}
+  .reveal-ready .reveal.in{opacity:1;transform:none}
+  .pay-backdrop:not([hidden]){animation:backdropIn .25s ease both}
+  .pay-backdrop:not([hidden]) .pay-dialog{animation:modalIn .38s var(--ease) both}
+  .pay-step:not([hidden]){animation:stepIn .32s var(--ease) both}
+  .recent-card{animation:cardIn .5s var(--ease) both}
+  @keyframes heroBg{from{transform:scale(1.02) translate3d(0,0,0)}to{transform:scale(1.08) translate3d(0,-1.2%,0)}}
+  @keyframes heroIn{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+  @keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+  @keyframes floatCard{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+  @keyframes btnSheen{0%,55%{transform:translateX(0) skewX(-18deg)}85%,100%{transform:translateX(360%) skewX(-18deg)}}
+  @keyframes borderFlow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+  @keyframes pulseDot{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.65);opacity:.6}}
+  @keyframes backdropIn{from{opacity:0}to{opacity:1}}
+  @keyframes modalIn{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+  @keyframes stepIn{from{opacity:0;transform:translateX(10px)}to{opacity:1;transform:none}}
+  @keyframes cardIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  @keyframes recentPop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+
+  @media (max-width:900px){
+    .wipe-banner{grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:14px}
+    .wipe-art{grid-column:1 / -1;order:2}
+    .wipe-art img{max-width:290px}
+    .wipe-timer{order:3;grid-column:1 / -1}
+    .recent-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media (max-width:760px){
+    .pay-dialog{max-height:calc(100vh - 20px);overflow:auto}
+    .pay-layout{grid-template-columns:minmax(0,1fr);min-height:0}
+    .pay-side{padding:20px 18px 16px;border-right:0;border-bottom:1px solid var(--line)}
+    .pay-side-visual{min-height:170px}
+    .pay-side-visual img{height:170px}
+    .pay-features-list li:nth-child(n+5){display:none}
+    .pay-features-more[hidden]{display:none}
+    .pay-main{padding:18px 16px 18px}
+    .pay-method-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .pay-total-row{padding:12px}
+    .pay-total-mini strong,#payFormTotal{font-size:21px}
+  }
+  @media (max-width:640px){
+    .wipe-banner{padding:18px 16px;border-radius:18px}
+    .wipe-count{gap:6px}
+    .wipe-unit{padding:8px 3px 7px}
+    .wipe-unit b{font-size:24px}
+    .recent-grid{grid-template-columns:minmax(0,1fr)}
+    .pay-method-tabs .pay-method{padding:11px 8px}
+  }
 
 </style>
 </head>
@@ -600,7 +791,7 @@
     <nav class="nav" id="mainNav" aria-label="Основная навигация">
       <a class="nav-link" href="#top">Главная</a>
       <a class="nav-link" href="#shop">Магазин</a>
-      <a class="nav-link" href="#subscriptions">Подписки</a>
+      <a class="nav-link" href="#recent">Покупки</a>
       <div class="nav-drop" id="navDrop">
         <button class="nav-link nav-drop-btn" id="navDropBtn" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="navDropMenu">
           Сервер
@@ -623,15 +814,6 @@
     </div>
   </div>
 </header>
-
-<div class="recent-strip" id="recentBuys" aria-label="Недавно купили">
-  <div class="container recent-inner">
-    <div class="recent-label">Недавно <span>купили</span></div>
-    <div class="recent-viewport">
-      <div class="recent-track" id="recentTrack"></div>
-    </div>
-  </div>
-</div>
 
 <main>
   <!-- ======= HERO ======= -->
@@ -705,6 +887,30 @@
     </div>
   </section>
 
+  <section class="wipe-section" id="wipes">
+    <div class="container">
+      <div class="wipe-banner" id="wipeBanner">
+        <div class="wipe-copy">
+          <span class="wipe-kicker">Ближайший вайп</span>
+          <h2 class="wipe-title" id="wipeTitle">Цивилизация</h2>
+          <p class="wipe-desc" id="wipeDesc">Две команды, два одинаковых острова и семь дней на подготовку. Выбирай команду и готовься к битве.</p>
+          <span class="wipe-version" id="wipeVersion">Вход с версии 26.2 и выше</span>
+        </div>
+        <div class="wipe-art"><img src="assets/wipe-civilization.svg" alt="Два острова и команды перед финальной битвой" width="600" height="360" loading="lazy"></div>
+        <div class="wipe-timer" aria-live="polite">
+          <div class="wipe-timer-title">До финальной битвы</div>
+          <div class="wipe-count">
+            <div class="wipe-unit"><b id="wipeDays">00</b><span>Дни</span></div>
+            <div class="wipe-unit"><b id="wipeHours">00</b><span>Часы</span></div>
+            <div class="wipe-unit"><b id="wipeMins">00</b><span>Минуты</span></div>
+            <div class="wipe-unit"><b id="wipeSecs">00</b><span>Секунды</span></div>
+          </div>
+          <div class="wipe-date" id="wipeDate">26 декабря в 18:00 МСК</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ======= SHOP ======= -->
   <section class="section" id="shop">
     <div class="container">
@@ -763,7 +969,7 @@
           <p class="shop-empty" id="shopEmpty" hidden>Ничего не найдено — измените запрос или выберите другую категорию.</p>
         </div>
       </div>
-      <p class="demo-note">Оплата: СБП или Т-Банк по QR-коду. После перевода администратор проверяет платёж и выдаёт товар или привилегию на сервере.</p>
+
     </div>
   </section>
 
@@ -855,6 +1061,16 @@
     </div>
   </section>
 
+  <section class="section recent-section" id="recent">
+    <div class="container">
+      <div class="sec-head">
+        <h2 class="sec-title">Недавние покупки</h2>
+        <p class="sec-sub">Последние заказы игроков — всё честно и прозрачно.</p>
+      </div>
+      <div class="recent-grid" id="recentList"></div>
+    </div>
+  </section>
+
   <section class="section" id="contacts">
     <div class="container">
       <div class="sec-head">
@@ -890,22 +1106,33 @@
 <!-- ======= PAY MODAL ======= -->
 <div class="pay-backdrop" id="payModal" aria-hidden="true" hidden>
   <div class="pay-dialog" role="dialog" aria-modal="true" aria-labelledby="payTitle">
-    <div class="pay-head">
-      <div>
-        <h2 id="payTitle">Оплата</h2>
-        <p class="pay-kicker">MineServer · магазин</p>
-      </div>
-      <button type="button" class="pay-close" id="payClose" aria-label="Закрыть окно оплаты">×</button>
-    </div>
-
-    <div class="pay-step" id="payStepForm">
-      <div class="pay-prod">
-        <img id="payProdImg" src="assets/shop-gercog.jpg" alt="" width="56" height="56">
-        <div>
-          <b id="payProdName"></b>
-          <span id="payProdPrice"></span>
+    <button type="button" class="pay-close" id="payClose" aria-label="Закрыть окно оплаты">×</button>
+    <div class="pay-layout">
+      <aside class="pay-side">
+        <p class="pay-kicker" id="payTitle">MineServer · магазин</p>
+        <div class="pay-side-visual"><img id="payProdImg" src="assets/shop-gercog.jpg" alt="" width="320" height="234"></div>
+        <h2 class="pay-prod-name" id="payProdName"></h2>
+        <div class="pay-prod-price" id="payProdPrice"></div>
+        <div class="pay-features">
+          <h3 class="pay-features-title" id="payFeaturesTitle">Что входит</h3>
+          <ul class="pay-features-list" id="payFeaturesList"></ul>
+          <button type="button" class="pay-features-more" id="payFeaturesMore" hidden>Ещё</button>
         </div>
-      </div>
+      </aside>
+      <section class="pay-main">
+        <div class="pay-steps-indicator" aria-hidden="true">
+          <div class="pay-step-tab active" id="payStepTabDetails">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="3.2"/><path d="M5 20c0-4 3.2-6 7-6s7 2 7 6"/></svg>
+            <span>Детали</span>
+          </div>
+          <span class="pay-steps-line"></span>
+          <div class="pay-step-tab" id="payStepTabPay">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18M7 15h4"/></svg>
+            <span>Оплата</span>
+          </div>
+        </div>
+    <div class="pay-step" id="payStepForm">
+
 
       <div class="pay-terms" id="payTerms" hidden>
         <div class="pay-label pay-terms-label" id="payTermsLabel">Выберите срок</div>
@@ -944,23 +1171,50 @@
       </div>
       <p class="pay-hint" id="payNickStatus" role="status" aria-live="polite" hidden></p>
 
-      <div class="pay-label" id="payMethodLabel">Способ оплаты</div>
-      <div class="pay-methods" role="radiogroup" aria-labelledby="payMethodLabel">
+      <label class="pay-label" for="payPromo">Промокод (если есть)</label>
+      <input class="pay-input" id="payPromo" type="text" maxlength="32" placeholder="Промокод" autocomplete="off">
+
+      <p class="pay-err" id="payError" role="alert" hidden></p>
+      <div class="pay-total-row">
+        <div class="pay-total-mini">
+          <small>К оплате</small>
+          <span class="pay-form-bonus" id="payFormBonus" hidden></span>
+        </div>
+        <b id="payFormTotal">—</b>
+      </div>
+      <button type="button" class="pay-submit" id="paySubmit">Далее <span aria-hidden="true">↗</span></button>
+    </div>
+
+    <div class="pay-step" id="payStepPay" hidden>
+      <button type="button" class="pay-back-top" id="payPayBack">‹ Назад</button>
+      <div class="pay-method-tabs" role="radiogroup" aria-label="Способ оплаты">
         <button type="button" class="pay-method selected" id="payMethodSbp" data-method="sbp" role="radio" aria-checked="true">
-          <img src="assets/sbp-img.png" alt="" width="34" height="34">
+          <img src="assets/sbp-img.png" alt="" width="38" height="38">
           <span><b>СБП</b><small>QR-код или перевод по номеру</small></span>
         </button>
         <button type="button" class="pay-method" id="payMethodTbank" data-method="tbank" role="radio" aria-checked="false">
-          <img src="assets/tbank-img.png" alt="" width="34" height="34">
+          <img src="assets/tbank-img.png" alt="" width="38" height="38">
           <span><b>Т-Банк</b><small>Оплата по QR-коду</small></span>
         </button>
       </div>
-
-      <p class="pay-err" id="payMethodErr" role="alert" hidden></p>
-      <p class="pay-err" id="payError" role="alert" hidden></p>
-
-      <button type="button" class="pay-submit" id="paySubmit">Перейти к оплате</button>
-      <p class="pay-note">После перевода администратор проверит оплату и выдаст товар или привилегию на сервере. Ник вводите точно как в игре.</p>
+      <label class="pay-label" for="payEmail">E-mail для чека об оплате <span aria-hidden="true">*</span></label>
+      <div class="pay-email-wrap">
+        <span class="pay-email-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></span>
+        <input class="pay-input" id="payEmail" type="email" maxlength="120" placeholder="email@example.com" autocomplete="email">
+      </div>
+      <p class="pay-err" id="payEmailErr" role="alert" hidden>Введите корректный e-mail для чека</p>
+      <div class="pay-order-card">
+        <div class="pay-order-card-title">Ваш заказ</div>
+        <div class="pay-order-main"><div><b id="payOrderItemName">—</b><span id="payOrderTerm">—</span></div><strong id="payOrderPrice">—</strong></div>
+        <div class="pay-order-extra" id="payOrderBonus" hidden></div>
+        <div class="pay-order-total"><span>Итого</span><b id="payPayTotal">—</b></div>
+      </div>
+      <label class="pay-agree" for="payAgree">
+        <input type="checkbox" id="payAgree">
+        <span>Я ознакомился(-ась) с описанием цифрового товара, принимаю <a href="#contacts">Лицензионное соглашение</a>, <a href="#contacts">Условия использования Магазина</a> и <a href="#contacts">Политику конфиденциальности</a>.</span>
+      </label>
+      <p class="pay-err" id="payPayErr" role="alert" hidden></p>
+      <button type="button" class="pay-submit pay-pay-btn" id="payPayBtn">Оплатить <span id="payPayBtnSum"></span></button>
     </div>
 
     <div class="pay-step" id="payStepQr" hidden>
@@ -1004,6 +1258,8 @@
       <p class="pay-note">Окно можно закрыть — администратор проверит перевод и выдаст товар или привилегию. Номер заявки сохраните, чтобы быстрее уточнить статус.</p>
       <button type="button" class="pay-submit secondary" id="payCheckStatus">Проверить статус</button>
       <button type="button" class="pay-submit" id="payDoneBtn">Понятно</button>
+    </div>
+      </section>
     </div>
   </div>
 </div>
@@ -1064,14 +1320,12 @@
   /* recent purchases ticker */
   var RECENT_KEY = "mineserver_recent_buys";
   var RECENT_DEMO = [
-    {nick:"Dematrix21", item:"Привилегия «Герцог»"},
-    {nick:"Steve_2026", item:"5 × Токены"},
-    {nick:"AlexCraft", item:"Подписка «Премиум»"},
-    {nick:"Maks_Play", item:"3 × Энергия"},
-    {nick:"Nikita_88", item:"Привилегия «Князь»"},
-    {nick:"Kotik_777", item:"10 × Токены"},
-    {nick:"Pro_Gamer", item:"Привилегия «Титан»"},
-    {nick:"Lera_2026", item:"Подписка «Премиум»"}
+    {nick:"Dematrix21", item:"Привилегия «Герцог»", mins:4},
+    {nick:"AlexCraft", item:"Кейс с донатом", mins:12},
+    {nick:"Nikita_88", item:"Привилегия «Князь»", mins:27},
+    {nick:"Kotik_777", item:"10 кейсов с донатом", mins:44},
+    {nick:"Pro_Gamer", item:"Привилегия «Титан»", mins:71},
+    {nick:"Lera_2026", item:"ДемКоины", mins:96}
   ];
   function msEsc(s){
     return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
@@ -1090,20 +1344,33 @@
       var raw = JSON.parse(localStorage.getItem(RECENT_KEY) || "[]");
       if (Array.isArray(raw)) saved = raw.filter(function(x){ return x && x.nick && x.item; }).slice(0, 8);
     } catch(e) { saved = []; }
-    return saved.concat(RECENT_DEMO).slice(0, 12);
+    var now = Date.now();
+    var demo = RECENT_DEMO.map(function(x){ return {nick:x.nick, item:x.item, ts:now - (x.mins || 30)*60000}; });
+    return saved.concat(demo).sort(function(a,b){ return (b.ts||0) - (a.ts||0); }).slice(0, 8);
   }
-  function recentPillHtml(b){
-    var img = "https://mc-heads.net/avatar/" + encodeURIComponent(b.nick) + "/32";
-    return '<span class="recent-pill">'
-      + '<span class="recent-avatar"><img src="' + img + '" alt="" width="24" height="24" loading="lazy" onerror="this.remove()"></span>'
-      + '<span class="recent-text"><b>' + msEsc(maskNick(b.nick)) + '</b> — ' + msEsc(b.item) + '</span>'
-      + '</span>';
+  function recentTime(ts){
+    var d = Math.max(0, Date.now() - (ts || Date.now()));
+    var m = Math.floor(d / 60000);
+    if (m < 1) return "только что";
+    if (m < 60) return m + " мин назад";
+    var h = Math.floor(m / 60);
+    if (h < 24) return h + " ч назад";
+    return Math.floor(h / 24) + " дн назад";
+  }
+  function recentPillHtml(b, i){
+    var img = "https://mc-heads.net/avatar/" + encodeURIComponent(b.nick) + "/64";
+    return '<article class="recent-card" style="animation-delay:' + (i * 55) + 'ms">'
+      + '<span class="recent-card-avatar"><img src="' + img + '" alt="" width="46" height="46" loading="lazy" onerror="this.remove()"></span>'
+      + '<div class="recent-card-body"><div class="recent-card-nick">' + msEsc(maskNick(b.nick)) + '</div>'
+      + '<div class="recent-card-item">' + msEsc(b.item) + '</div>'
+      + '<div class="recent-card-meta"><span class="recent-card-badge">Покупка</span><span>' + recentTime(b.ts) + '</span></div></div>'
+      + '</article>';
   }
   function renderRecentBuys(){
-    var track = document.getElementById("recentTrack");
-    if (!track) return;
-    var one = getRecentBuys().map(recentPillHtml).join("");
-    track.innerHTML = one + one;
+    var list = document.getElementById("recentList");
+    if (!list) return;
+    list.innerHTML = getRecentBuys().map(recentPillHtml).join("");
+    if (window.msSetupReveal) window.msSetupReveal(list);
   }
   function addRecentBuy(nick, itemName){
     var list = [];
@@ -1226,14 +1493,10 @@
     {cat:"privilege", name:"Глава", price:"349", p30:"139", p90:"279", img:"assets/shop-glava.jpg"},
     {cat:"privilege", name:"Страж", price:"109", p30:"39", p90:"89", img:"assets/shop-strazh.jpg"},
     {cat:"privilege", name:"Барон", price:"59", p30:"25", p90:"49", img:"assets/shop-baron.jpg"},
-    {cat:"currency", name:"Токены", price:"1", img:"assets/shop-tokens.jpg"},
-    {cat:"currency", name:"Энергия", price:"49", img:"assets/shop-energy.jpg"},
     {cat:"currency", name:"ДемКоины", price:"1", img:"assets/shop-demcoins.svg", kind:"demcoins"},
     {cat:"cases", name:"Кейс с донатом", price:"69", img:"assets/shop-donate-case.svg", kind:"case", caseCount:1},
     {cat:"cases", name:"3 кейса с донатом", price:"207", img:"assets/shop-donate-case-3.svg", kind:"case", caseCount:3},
-    {cat:"cases", name:"10 кейсов с донатом", price:"690", img:"assets/shop-donate-case-10.svg", kind:"case", caseCount:10},
-    {cat:"subscription", name:"Подписка «Премиум»", price:"299", img:"assets/shop-lock.jpg"},
-    {cat:"service", name:"Смена ника", price:"99", img:"assets/shop-service.jpg"}
+    {cat:"cases", name:"10 кейсов с донатом", price:"690", img:"assets/shop-donate-case-10.svg", kind:"case", caseCount:10}
   ];
   var shopGrid = document.getElementById("shopGrid");
   var shopEmptyEl = document.getElementById("shopEmpty");
@@ -1266,6 +1529,7 @@
     var html = "";
     for (var i = 0; i < list.length; i++) html += shopCardHtml(list[i]);
     shopGrid.innerHTML = html;
+    if (window.msSetupReveal) window.msSetupReveal(shopGrid);
     if (shopCountEl) shopCountEl.textContent = list.length + " " + shopPlural(list.length);
     if (shopEmptyEl) shopEmptyEl.hidden = list.length > 0;
     var buyBtns = shopGrid.querySelectorAll(".prod-buy");
@@ -1322,8 +1586,64 @@
   }
 
   function payShowStep(name){
-    var steps = {form: payEl("payStepForm"), qr: payEl("payStepQr"), status: payEl("payStepStatus")};
+    var steps = {form: payEl("payStepForm"), pay: payEl("payStepPay"), qr: payEl("payStepQr"), status: payEl("payStepStatus")};
     Object.keys(steps).forEach(function(k){ if (steps[k]) steps[k].hidden = (k !== name); });
+    var tabD = payEl("payStepTabDetails"), tabP = payEl("payStepTabPay");
+    if (tabD) { tabD.classList.toggle("active", name === "form"); tabD.classList.toggle("done", name !== "form"); }
+    if (tabP) { tabP.classList.toggle("active", name === "pay" || name === "qr"); tabP.classList.toggle("done", name === "status"); }
+  }
+
+  var FEATURES_PRIV = ["Наборы /kit", "Зачаровать предмет /enchant", "Портативная наковальня /anvil", "Скорость передвижения /speed", "Приватные регионы", "Цветной ник в чате", "Доступ к /back", "Расширенный аукцион", "Бонус к зарплате", "Уникальные кейсы", "Приоритетный вход", "Поддержка 24/7"];
+  function payApplyFeatures(it){
+    var list = payEl("payFeaturesList"), more = payEl("payFeaturesMore"), title = payEl("payFeaturesTitle");
+    if (!list) return;
+    var arr;
+    if (payIsPrivilege(it)) {
+      if (title) title.textContent = "Возможности привилегии";
+      arr = FEATURES_PRIV.map(function(x){ return x.replace("/kit", "/kit " + it.name); });
+    } else if (payIsDemCoins(it)) {
+      if (title) title.textContent = "Что входит";
+      arr = ["1 ДемКоин = 1 ₽", "Бонус +10% от 1 499 ₽", "Бонус +20% от 1 999 ₽", "Максимум 6 000 коинов"];
+    } else {
+      if (title) title.textContent = "Что входит";
+      arr = ["Донат-кейс с шансом на привилегию «Барон»", "ДемКоины от 100 до 2 500", "Ключ сразу после оплаты", "Открытие через сундук в лобби"];
+    }
+    var visible = 4, html = "";
+    for (var i = 0; i < arr.length; i++) {
+      html += '<li' + (i >= visible ? ' hidden' : '') + '><span class="pay-feat-ico">' + (i+1) + '</span><span>' + msEsc(arr[i]) + '</span></li>';
+    }
+    list.innerHTML = html;
+    var hiddenCount = arr.length - visible;
+    if (more) {
+      more.hidden = hiddenCount <= 0;
+      more.textContent = "Ещё " + hiddenCount;
+      more.onclick = function(){
+        var items = list.querySelectorAll("li");
+        var expanded = more.getAttribute("data-expanded") === "1";
+        Array.prototype.forEach.call(items, function(li, idx){ if (idx >= visible) li.hidden = expanded; });
+        more.setAttribute("data-expanded", expanded ? "0" : "1");
+        more.textContent = expanded ? ("Ещё " + hiddenCount) : "Свернуть";
+      };
+    }
+  }
+  function payRefreshTotals(){
+    var it = payState.item;
+    if (!it) return;
+    var total = payIsDemCoins(it) ? (Number(payState.coins) || 0) : payPriceRaw(it, payState.term);
+    var pr = payEl("payProdPrice");
+    if (pr) pr.textContent = "от " + payFmt(payIsPrivilege(it) ? payPriceRaw(it, "30") : total) + " ₽";
+    var ft = payEl("payFormTotal"), pt = payEl("payPayTotal"), pb = payEl("payPayBtnSum");
+    if (ft) ft.textContent = payFmt(total) + " ₽";
+    if (pt) pt.textContent = payFmt(total) + " ₽";
+    if (pb) pb.textContent = payFmt(total) + " ₽";
+    var bonus = payEl("payFormBonus"), ob = payEl("payOrderBonus");
+    var bonusVal = payIsDemCoins(it) ? payCoinsBonus(payState.coins) : 0;
+    if (bonus) { bonus.hidden = bonusVal <= 0; if (bonusVal > 0) bonus.innerHTML = "✦ <b>+" + payFmt(bonusVal) + " ДемКоинов</b> за покупку"; }
+    if (ob) { ob.hidden = bonusVal <= 0; if (bonusVal > 0) ob.innerHTML = "✦ +" + payFmt(bonusVal) + " ДемКоинов (бонус)"; }
+    var on = payEl("payOrderItemName"), ot = payEl("payOrderTerm"), op = payEl("payOrderPrice");
+    if (on) on.textContent = it.name;
+    if (op) op.textContent = payFmt(total) + " ₽";
+    if (ot) ot.textContent = payIsPrivilege(it) ? payTermLabel(payState.term) : (payIsDemCoins(it) ? "Пополнение баланса" : ("Количество: " + (it.caseCount || 1)));
   }
 
   function payApplyMethods(){
@@ -1522,8 +1842,7 @@
         summary.textContent = "1 коин = 1 ₽ · от 1 499 ₽ бонус +10% · от 1 999 ₽ бонус +20% · максимум 6 000 коинов";
       }
     }
-    var pr = payEl("payProdPrice");
-    if (pr) pr.textContent = ok ? (payFmt(num) + " ₽") : "—";
+    payRefreshTotals();
     return ok;
   }
   function payApplyCoins(){
@@ -1554,9 +1873,14 @@
       img.src = item.img; img.alt = item.name;
     }
     if (nm) nm.textContent = item.name;
-    if (pr) pr.textContent = payFmt(payIsDemCoins(item) ? payState.coins : payPriceRaw(item, payState.term)) + " ₽";
+    payApplyFeatures(item);
     payApplyTerms();
     payApplyCoins();
+    payRefreshTotals();
+    var emailEl = payEl("payEmail"); if (emailEl) { try { emailEl.value = localStorage.getItem("mineserver_pay_email") || ""; } catch(e) { emailEl.value = ""; } }
+    var agreeEl = payEl("payAgree"); if (agreeEl) agreeEl.checked = false;
+    var promoEl = payEl("payPromo"); if (promoEl) promoEl.value = "";
+    hideErr("payEmailErr"); hideErr("payPayErr");
     if (payNickInput) {
       payNickInput.value = getSavedNick();
       payNickInput.removeAttribute("aria-invalid");
@@ -1596,19 +1920,32 @@
       return;
     }
     if (!payValidateNick()) { if (payNickInput) payNickInput.focus(); return; }
-    var nickNow = payNickInput ? payNickInput.value.trim() : "";
-    saveNick(nickNow);
+    saveNick(payNickInput ? payNickInput.value.trim() : "");
     scheduleNickCheck(true);
+    payRefreshTotals();
+    payShowStep("pay");
+  }
+
+  function onPayPay(){
+    hideErr("payPayErr");
+    var emailEl = payEl("payEmail"), email = emailEl ? emailEl.value.trim() : "";
+    var okEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    var emailErr = payEl("payEmailErr");
+    if (emailErr) emailErr.hidden = okEmail;
+    if (emailEl) emailEl.setAttribute("aria-invalid", okEmail ? "false" : "true");
+    if (!okEmail) { if (emailEl) emailEl.focus(); return; }
+    var agree = payEl("payAgree");
+    if (!agree || !agree.checked) { showErr("payPayErr", "Подтвердите согласие с условиями."); return; }
+    try { localStorage.setItem("mineserver_pay_email", email); } catch(e) {}
+    payState.email = email;
+    var promoEl = payEl("payPromo"); payState.promo = promoEl ? promoEl.value.trim() : "";
+    var nickNow = payNickInput ? payNickInput.value.trim() : "";
     var info = payMethodInfo(payState.method);
-    var t = payEl("payQrTitle");
-    if (t) t.textContent = info.title;
+    var t = payEl("payQrTitle"); if (t) t.textContent = info.title;
     var total = payOrderSum();
-    var sum = payEl("payQrSum");
-    if (sum) sum.textContent = payState.item ? (payFmt(total) + " ₽") : "";
-    var q = payEl("payQrImg");
-    if (q) { q.src = info.img; q.alt = info.title; }
-    var n = payEl("payQrNote");
-    if (n) n.textContent = info.note;
+    var sum = payEl("payQrSum"); if (sum) sum.textContent = payState.item ? (payFmt(total) + " ₽") : "";
+    var q = payEl("payQrImg"); if (q) { q.src = info.img; q.alt = info.title; }
+    var n = payEl("payQrNote"); if (n) n.textContent = info.note;
     var sumItem = payEl("paySumItem"), sumNick = payEl("paySumNick"), sumMethod = payEl("paySumMethod"), sumTotal = payEl("paySumTotal");
     if (sumItem) sumItem.textContent = payState.item ? payState.item.name : "—";
     if (sumNick) sumNick.textContent = nickNow || "—";
@@ -1617,12 +1954,10 @@
     var termRow = payEl("paySumTermRow"), termVal = payEl("paySumTerm");
     if (termRow) termRow.hidden = !payIsPrivilege(payState.item);
     if (termVal) termVal.textContent = payIsPrivilege(payState.item) ? payTermLabel(payState.term) : "—";
-    var confirmEl = payEl("payConfirm");
-    if (confirmEl) confirmEl.checked = false;
+    var confirmEl = payEl("payConfirm"); if (confirmEl) confirmEl.checked = false;
     payState.busy = false;
     payPaidToggle();
-    var paidReset = payEl("payPaidBtn");
-    if (paidReset) paidReset.textContent = "Я оплатил — отправить заявку";
+    var paidReset = payEl("payPaidBtn"); if (paidReset) paidReset.textContent = "Я оплатил — отправить заявку";
     hideErr("payQrError");
     payShowStep("qr");
   }
@@ -1670,7 +2005,7 @@
         names: ["MineServer — " + item.name + " (" + payFmt(sumNow) + " ₽)"],
         user: nick,
         uid: "",
-        email: "",
+        email: payState.email || "",
         method: payState.method,
         details: details
       })
@@ -1755,7 +2090,11 @@
   var payPaidBtn = payEl("payPaidBtn");
   if (payPaidBtn) payPaidBtn.addEventListener("click", onPayPaid);
   var payBackBtn = payEl("payBackBtn");
-  if (payBackBtn) payBackBtn.addEventListener("click", function(){ hideErr("payQrError"); payShowStep("form"); });
+  if (payBackBtn) payBackBtn.addEventListener("click", function(){ hideErr("payQrError"); payShowStep("pay"); });
+  var payPayBack = payEl("payPayBack");
+  if (payPayBack) payPayBack.addEventListener("click", function(){ hideErr("payPayErr"); payShowStep("form"); });
+  var payPayBtn = payEl("payPayBtn");
+  if (payPayBtn) payPayBtn.addEventListener("click", onPayPay);
   var payMethodSb = payEl("payMethodSbp");
   if (payMethodSb) payMethodSb.addEventListener("click", function(){ payState.method = "sbp"; payRememberMethod("sbp"); payApplyMethods(); });
   var payMethodTb = payEl("payMethodTbank");
@@ -1787,8 +2126,7 @@
       if (!t || t === payState.term) return;
       payState.term = t;
       payApplyTerms();
-      var pr = payEl("payProdPrice");
-      if (pr) pr.textContent = payFmt(payPriceRaw(payState.item, payState.term)) + " ₽";
+      payRefreshTotals();
     });
   });
   var payCoinsInput = payEl("payCoinsAmount");
@@ -1846,6 +2184,50 @@
   });
   if (payModal) payModal.addEventListener("click", function(e){ if (e.target === payModal) closePayModal(); });
   document.addEventListener("keydown", function(e){ if (e.key === "Escape" && payModal && !payModal.hidden) closePayModal(); });
+
+  /* reveal animations */
+  var revealObserver = null;
+  if (typeof IntersectionObserver !== "undefined") {
+    revealObserver = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if (en.isIntersecting) { en.target.classList.add("in"); revealObserver.unobserve(en.target); } });
+    }, {threshold:0.08, rootMargin:"0px 0px -30px 0px"});
+  }
+  function msSetupReveal(scope){
+    var root = scope || document;
+    var els = root.querySelectorAll(".sec-head,.shop-banner,.shop-body,.promo,.fact,.panel,.wipe-banner,.contacts-grid,.recent-grid,.prod");
+    Array.prototype.forEach.call(els, function(el, i){
+      if (el.classList.contains("reveal")) return;
+      el.classList.add("reveal");
+      el.style.setProperty("--delay", Math.min(240, (i % 8) * 45) + "ms");
+      if (revealObserver) revealObserver.observe(el); else el.classList.add("in");
+    });
+  }
+  window.msSetupReveal = msSetupReveal;
+  document.documentElement.classList.add("reveal-ready");
+  msSetupReveal(document);
+
+  /* wipes countdown */
+  var WIPE_CONFIG = {title:"Цивилизация", desc:"Две команды, два одинаковых острова и семь дней на подготовку. Выбирай команду и готовься к битве.", version:"Вход с версии 26.2 и выше", dateText:"26 декабря в 18:00 МСК", target:"2026-12-26T18:00:00+03:00"};
+  function msPad(n){ return (n < 10 ? "0" : "") + n; }
+  function updateWipeCountdown(){
+    var banner = document.getElementById("wipeBanner");
+    if (!banner) return;
+    var target = new Date(WIPE_CONFIG.target).getTime();
+    var diff = Math.max(0, target - Date.now());
+    var sec = Math.floor(diff / 1000);
+    var d = Math.floor(sec / 86400); sec %= 86400;
+    var h = Math.floor(sec / 3600); sec %= 3600;
+    var m = Math.floor(sec / 60); sec %= 60;
+    var set = function(id, v){ var e = document.getElementById(id); if (e) e.textContent = msPad(v); };
+    set("wipeDays", d); set("wipeHours", h); set("wipeMins", m); set("wipeSecs", sec);
+    var t = document.getElementById("wipeTitle"); if (t) t.textContent = WIPE_CONFIG.title;
+    var ds = document.getElementById("wipeDesc"); if (ds) ds.textContent = WIPE_CONFIG.desc;
+    var v = document.getElementById("wipeVersion"); if (v) v.textContent = WIPE_CONFIG.version;
+    var dt = document.getElementById("wipeDate"); if (dt) dt.textContent = WIPE_CONFIG.dateText;
+    banner.classList.toggle("is-over", diff <= 0);
+  }
+  updateWipeCountdown();
+  setInterval(updateWipeCountdown, 1000);
 })();
 (function(){
   function el(id){ return document.getElementById(id); }
