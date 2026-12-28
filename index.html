@@ -701,6 +701,7 @@
   /* ---------- recent purchases (bottom section) ---------- */
   .recent-section{padding-top:68px}
   .recent-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+  .recent-empty{grid-column:1/-1;display:flex;align-items:center;justify-content:center;min-height:74px;padding:16px;border:1px dashed var(--line);border-radius:16px;color:var(--muted);font-size:13px;font-weight:600;text-align:center;background:rgba(255,255,255,.02)}
   .recent-card{display:flex;align-items:center;gap:12px;min-width:0;padding:14px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(160deg,#121a31,#0a0f1f);box-shadow:0 12px 28px rgba(0,0,0,.22);transition:transform .25s var(--ease),border-color .25s ease,box-shadow .25s ease}
   .recent-card:hover{transform:translateY(-4px);border-color:rgba(255,61,61,.38);box-shadow:0 18px 34px rgba(0,0,0,.35)}
   .recent-card-avatar{width:46px;height:46px;border-radius:13px;overflow:hidden;flex:0 0 auto;border:1px solid rgba(255,255,255,.13);background:linear-gradient(145deg,#2b3562,#171d39);display:grid;place-items:center}
@@ -1317,16 +1318,8 @@
     });
   });
 
-  /* recent purchases ticker */
-  var RECENT_KEY = "mineserver_recent_buys";
-  var RECENT_DEMO = [
-    {nick:"Dematrix21", item:"Привилегия «Герцог»", mins:4},
-    {nick:"AlexCraft", item:"Кейс с донатом", mins:12},
-    {nick:"Nikita_88", item:"Привилегия «Князь»", mins:27},
-    {nick:"Kotik_777", item:"10 кейсов с донатом", mins:44},
-    {nick:"Pro_Gamer", item:"Привилегия «Титан»", mins:71},
-    {nick:"Lera_2026", item:"ДемКоины", mins:96}
-  ];
+  /* recent purchases: только реальные оплаченные заказы DemCraft (приходят в бота) */
+  var RECENT_API = "https://dematrixshop.onrender.com/api/recent-demcraft";
   function msEsc(s){
     return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
       return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
@@ -1337,16 +1330,6 @@
     if (!s) return "Игрок";
     if (s.length <= 4) return s.charAt(0) + "***";
     return s.slice(0, 2) + "***" + s.slice(-2);
-  }
-  function getRecentBuys(){
-    var saved = [];
-    try {
-      var raw = JSON.parse(localStorage.getItem(RECENT_KEY) || "[]");
-      if (Array.isArray(raw)) saved = raw.filter(function(x){ return x && x.nick && x.item; }).slice(0, 8);
-    } catch(e) { saved = []; }
-    var now = Date.now();
-    var demo = RECENT_DEMO.map(function(x){ return {nick:x.nick, item:x.item, ts:now - (x.mins || 30)*60000}; });
-    return saved.concat(demo).sort(function(a,b){ return (b.ts||0) - (a.ts||0); }).slice(0, 8);
   }
   function recentTime(ts){
     var d = Math.max(0, Date.now() - (ts || Date.now()));
@@ -1366,23 +1349,27 @@
       + '<div class="recent-card-meta"><span class="recent-card-badge">Покупка</span><span>' + recentTime(b.ts) + '</span></div></div>'
       + '</article>';
   }
-  function renderRecentBuys(){
+  function renderRecentBuys(items){
     var list = document.getElementById("recentList");
     if (!list) return;
-    list.innerHTML = getRecentBuys().map(recentPillHtml).join("");
+    if (!items || !items.length) {
+      list.innerHTML = '<div class="recent-empty">Покупок пока нет — станьте первым!</div>';
+      return;
+    }
+    list.innerHTML = items.slice(0, 8).map(recentPillHtml).join("");
     if (window.msSetupReveal) window.msSetupReveal(list);
   }
-  function addRecentBuy(nick, itemName){
-    var list = [];
-    try {
-      list = JSON.parse(localStorage.getItem(RECENT_KEY) || "[]");
-      if (!Array.isArray(list)) list = [];
-    } catch(e) { list = []; }
-    list.unshift({nick: nick, item: itemName, ts: Date.now()});
-    try { localStorage.setItem(RECENT_KEY, JSON.stringify(list.slice(0, 8))); } catch(e) {}
-    renderRecentBuys();
+  function loadRecentBuys(){
+    fetch(RECENT_API, {cache: "no-store"})
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(j){
+        var items = (j && Array.isArray(j.items)) ? j.items : [];
+        renderRecentBuys(items);
+      })
+      .catch(function(){ renderRecentBuys([]); });
   }
-  renderRecentBuys();
+  loadRecentBuys();
+  setInterval(loadRecentBuys, 60000);
 
   /* header scroll state */
   var header = document.getElementById("siteHeader");
@@ -2020,10 +2007,6 @@
       if (!j || !j.order || !j.order.id) throw new Error("bad response");
       payState.orderId = j.order.id;
       saveNick(nick);
-      var recentLabel = item.name;
-      if (payIsDemCoins(item)) recentLabel = "ДемКоины ×" + payFmt(payCoinsTotal(payState.coins));
-      else if (payIsPrivilege(item)) recentLabel += " · " + payTermLabel(payState.term);
-      addRecentBuy(nick, recentLabel);
       var oid = payEl("payOrderId");
       if (oid) oid.textContent = j.order.id;
       setPayStatus("created");
