@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#070a15">
-<title>MineServer — Minecraft-сервер: выживание, Java и Bedrock</title>
-<meta name="description" content="MineServer — Minecraft-сервер: выживание, Java и Bedrock, 100 слотов. IP: 178.44.181.52, версия 1.21.11.">
+<title>DemCraft — Minecraft-сервер: выживание, Java и Bedrock</title>
+<meta name="description" content="DemCraft — Minecraft-сервер: выживание, Java и Bedrock, 100 слотов. IP: 178.44.181.52, версия 1.21.11.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <style>
   :root{
@@ -786,7 +786,7 @@
 
 <header class="site-header" id="siteHeader">
   <div class="container header-inner">
-    <a class="logo" href="#top" aria-label="MineServer — на главную">MINE<span>SERVER</span></a>
+    <a class="logo" href="#top" aria-label="DemCraft — на главную">DEM<span>CRAFT</span></a>
 
     <nav class="nav" id="mainNav" aria-label="Основная навигация">
       <a class="nav-link" href="#top">Главная</a>
@@ -822,7 +822,7 @@
     <div class="container hero-inner">
       <div class="hero-left">
         <div class="hero-chars">
-          <img src="assets/hero-chars.png" alt="Пиксельные персонажи MineServer — король и воин" width="1100" height="962">
+          <img src="assets/hero-chars.png" alt="Пиксельные персонажи DemCraft — король и воин" width="1100" height="962">
         </div>
         <h1 class="hero-title">
           <span class="title-solid">MINE</span>
@@ -1098,7 +1098,7 @@
 
 <footer class="site-footer">
   <div class="container footer-inner">
-    <span>© 2026 MineServer</span>
+    <span>© 2026 DemCraft</span>
     <span>Minecraft-сервер · Java и Bedrock · 1.21.11</span>
   </div>
 </footer>
@@ -1109,7 +1109,7 @@
     <button type="button" class="pay-close" id="payClose" aria-label="Закрыть окно оплаты">×</button>
     <div class="pay-layout">
       <aside class="pay-side">
-        <p class="pay-kicker" id="payTitle">MineServer · магазин</p>
+        <p class="pay-kicker" id="payTitle">DemCraft · магазин</p>
         <div class="pay-side-visual"><img id="payProdImg" src="assets/shop-gercog.jpg" alt="" width="320" height="234"></div>
         <h2 class="pay-prod-name" id="payProdName"></h2>
         <div class="pay-prod-price" id="payProdPrice"></div>
@@ -1715,8 +1715,8 @@
     var cls = "warn";
     if (info.account === true) parts.push("✓ Аккаунт Minecraft найден");
     else if (info.account === false) parts.push("⚠ Аккаунт Minecraft не найден");
-    if (info.played) parts.push("✓ Игрок играл на MineServer");
-    else parts.push("⚠ На MineServer этот ник ещё не играл");
+    if (info.played) parts.push("✓ Игрок играл на DemCraft");
+    else parts.push("⚠ На DemCraft этот ник ещё не играл");
     if (info.played && info.account !== false) cls = "ok";
     if (info.account === false && !info.played) cls = "bad";
     setNickStatus(cls, parts.join(" · "));
@@ -2002,7 +2002,7 @@
       body: JSON.stringify({
         sum: sumNow,
         items: [],
-        names: ["MineServer — " + item.name + " (" + payFmt(sumNow) + " ₽)"],
+        names: ["DemCraft — " + item.name + " (" + payFmt(sumNow) + " ₽)"],
         user: nick,
         uid: "",
         email: payState.email || "",
